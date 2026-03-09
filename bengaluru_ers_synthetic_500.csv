@@ -1,0 +1,501 @@
+ID,Time,Type,Location,ISS,Priority,Patients,Algorithm,Hospital,Base,ETA(min),GH
+1,12:40,Road Accident,Bannerghatta Road,10,P1,1,NSGA-II,Apollo Hospital,Base A1,11.3,MET
+2,17:59,Industrial Accident,Electronic City Ph1,9,P1,2,NSGA-II,Fortis Hospital,Base B3,53.5,MET
+3,12:32,Industrial Accident,Whitefield Main,6,P2,4,MOPSO,Manipal ORR,Base B1,14.2,MET
+4,03:13,Road Accident,Bannerghatta Road,8,P2,2,MOPSO,Fortis Hospital,Base A1,8.7,MET
+5,21:47,Earthquake/Collapse,Hebbal Flyover,9,P1,1,NSGA-II,Victoria Hospital,Base B2,16.4,MET
+6,17:33,Construction Injury,Silk Board Jn,5,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+7,20:46,Road Accident,Whitefield Main,6,P2,1,MOPSO,St. Johns Medical,Base B1,30.5,MET
+8,07:22,Fire Accident,Electronic City Ph1,7,P2,2,MOPSO,Fortis Hospital,Base B3,15.3,MET
+9,15:41,Fire Accident,Hosur Road,8,P2,1,MOPSO,Fortis Hospital,Base B3,30.8,MET
+10,15:50,Industrial Accident,Whitefield Main,8,P2,1,MOPSO,Manipal ORR,Base B1,17.5,MET
+11,11:22,Electrical Accident,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,36.3,MET
+12,08:16,Industrial Accident,Hebbal Flyover,3,P3,3,MOPSO,Columbia Asia,Base B2,6.0,MET
+13,09:31,Road Accident,Hosur Road,5,P2,1,MOPSO,Fortis Hospital,Base B3,36.6,MET
+14,13:48,Road Accident,Hebbal Flyover,4,P3,1,MOPSO,Victoria Hospital,Base B2,19.4,MET
+15,22:17,Road Accident,Electronic City Ph1,8,P2,1,MOPSO,Fortis Hospital,Base B3,21.0,MET
+16,22:49,Road Accident,Electronic City Ph1,7,P2,2,MOPSO,Fortis Hospital,Base B3,21.0,MET
+17,20:09,Road Accident,Hebbal Flyover,6,P2,2,MOPSO,Victoria Hospital,Base B2,16.4,MET
+18,05:04,Earthquake/Collapse,Silk Board Jn,9,P1,2,NSGA-II,St. Johns Medical,Base A2,5.6,MET
+19,06:48,Electrical Accident,Hebbal Flyover,6,P2,2,MOPSO,Victoria Hospital,Base B2,11.9,MET
+20,12:05,Road Accident,Silk Board Jn,4,P3,1,MOPSO,St. Johns Medical,Base A2,9.2,MET
+21,08:37,Fire Accident,Hosur Road,10,P1,2,NSGA-II,Fortis Hospital,Base B3,48.1,MET
+22,18:13,Road Accident,Electronic City Ph1,8,P2,2,MOPSO,Fortis Hospital,Base B3,53.5,MET
+23,14:20,Fire Accident,ORR Junction 14,8,P2,1,MOPSO,St. Johns Medical,Base A2,34.0,MET
+24,18:05,Road Accident,ORR Junction 14,6,P2,1,MOPSO,St. Johns Medical,Base A2,73.2,MISS
+25,16:38,Industrial Accident,Hebbal Flyover,6,P2,2,MOPSO,Columbia Asia,Base B2,6.7,MET
+26,11:56,Construction Injury,Hosur Road,4,P3,1,MOPSO,Fortis Hospital,Base B3,36.6,MET
+27,07:48,Road Accident,Electronic City Ph1,9,P1,2,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+28,16:21,Industrial Accident,Whitefield Main,8,P2,2,MOPSO,Manipal ORR,Base B1,30.6,MET
+29,16:57,Construction Injury,Marathahalli Bridge,4,P3,1,MOPSO,Manipal ORR,Base B1,32.8,MET
+30,18:44,Road Accident,JP Nagar 5th Phase,7,P2,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+31,09:48,Industrial Accident,ORR Junction 14,9,P1,1,NSGA-II,St. Johns Medical,Base A2,49.7,MET
+32,17:10,Road Accident,ORR Junction 14,12,P1,2,NSGA-II,St. Johns Medical,Base A2,73.2,MISS
+33,23:13,Road Accident,ORR Junction 14,12,P1,2,NSGA-II,St. Johns Medical,Base A2,28.8,MET
+34,17:06,Earthquake/Collapse,Bannerghatta Road,11,P1,2,NSGA-II,Apollo Hospital,Base A1,24.2,MET
+35,08:16,Road Accident,Hebbal Flyover,7,P2,1,MOPSO,Victoria Hospital,Base B2,37.3,MET
+36,06:45,Earthquake/Collapse,JP Nagar 5th Phase,10,P1,1,NSGA-II,Fortis Hospital,Base A1,8.8,MET
+37,09:21,Industrial Accident,Silk Board Jn,6,P2,2,MOPSO,St. Johns Medical,Base A2,17.6,MET
+38,06:06,Construction Injury,Silk Board Jn,7,P2,2,MOPSO,St. Johns Medical,Base A2,5.6,MET
+39,10:46,Fire Accident,JP Nagar 5th Phase,11,P1,1,NSGA-II,Apollo Hospital,Base A1,15.8,MET
+40,13:19,Construction Injury,ORR Junction 14,5,P2,1,MOPSO,St. Johns Medical,Base A2,34.0,MET
+41,08:32,Road Accident,Silk Board Jn,2,P3,1,MOPSO,St. Johns Medical,Base A2,17.6,MET
+42,22:14,Road Accident,Hebbal Flyover,6,P2,1,MOPSO,Victoria Hospital,Base B2,16.4,MET
+43,12:55,Road Accident,Hosur Road,6,P2,1,MOPSO,Fortis Hospital,Base B3,25.0,MET
+44,13:59,Construction Injury,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,24.8,MET
+45,15:17,Industrial Accident,Whitefield Main,11,P1,1,NSGA-II,St. Johns Medical,Base B1,44.4,MET
+46,17:54,Construction Injury,JP Nagar 5th Phase,8,P2,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+47,17:20,Road Accident,Hebbal Flyover,10,P1,1,NSGA-II,Victoria Hospital,Base B2,41.8,MET
+48,10:17,Road Accident,Electronic City Ph1,10,P1,2,NSGA-II,Fortis Hospital,Base B3,36.3,MET
+49,18:05,Fire Accident,Bannerghatta Road,10,P1,1,NSGA-II,Apollo Hospital,Base A1,24.2,MET
+50,12:34,Fire Accident,Marathahalli Bridge,7,P2,8,MOPSO,St. Johns Medical,Base B1,36.1,MET
+51,09:16,Fire Accident,Hebbal Flyover,7,P2,1,MOPSO,Victoria Hospital,Base B2,37.3,MET
+52,17:43,Fire Accident,ORR Junction 14,12,P1,2,NSGA-II,St. Johns Medical,Base A2,73.2,MISS
+53,22:51,Industrial Accident,Bannerghatta Road,7,P2,1,MOPSO,Fortis Hospital,Base A1,11.9,MET
+54,15:41,Fire Accident,Silk Board Jn,8,P2,2,MOPSO,St. Johns Medical,Base A2,11.3,MET
+55,14:34,Road Accident,Bannerghatta Road,6,P2,2,MOPSO,Apollo Hospital,Base A1,11.3,MET
+56,10:37,Construction Injury,Hebbal Flyover,4,P3,1,MOPSO,Columbia Asia,Base B2,4.6,MET
+57,10:29,Industrial Accident,Marathahalli Bridge,4,P3,5,MOPSO,Manipal ORR,Base B1,22.3,MET
+58,12:26,Electrical Accident,ORR Junction 14,3,P3,8,MOPSO,Manipal ORR,Base A2,23.9,MET
+59,15:24,Electrical Accident,Marathahalli Bridge,4,P3,1,MOPSO,Manipal ORR,Base B1,18.8,MET
+60,15:06,Industrial Accident,Bannerghatta Road,8,P2,2,MOPSO,Apollo Hospital,Base A1,13.8,MET
+61,07:45,Road Accident,Electronic City Ph1,5,P2,1,MOPSO,Fortis Hospital,Base B3,47.8,MET
+62,11:21,Industrial Accident,JP Nagar 5th Phase,7,P2,1,MOPSO,Apollo Hospital,Base A1,15.8,MET
+63,19:52,Road Accident,Koramangala 4B,4,P3,1,MOPSO,St. Johns Medical,Base A2,7.3,MET
+64,07:10,Road Accident,Whitefield Main,8,P2,2,MOPSO,St. Johns Medical,Base B1,22.2,MET
+65,12:40,Road Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,9.2,MET
+66,13:28,Construction Injury,Hebbal Flyover,6,P2,1,MOPSO,Victoria Hospital,Base B2,19.4,MET
+67,08:44,Industrial Accident,JP Nagar 5th Phase,4,P3,3,MOPSO,Apollo Hospital,Base A1,20.7,MET
+68,14:12,Road Accident,Silk Board Jn,4,P3,1,MOPSO,St. Johns Medical,Base A2,9.2,MET
+69,17:46,Construction Injury,ORR Junction 14,3,P3,1,MOPSO,Manipal ORR,Base A2,51.5,MET
+70,12:05,Industrial Accident,Koramangala 4B,6,P2,1,MOPSO,St. Johns Medical,Base A2,3.4,MET
+71,06:36,Road Accident,ORR Junction 14,8,P2,3,MOPSO,St. Johns Medical,Base A2,20.9,MET
+72,17:48,Industrial Accident,Silk Board Jn,6,P2,5,MOPSO,St. Johns Medical,Base A2,19.7,MET
+73,10:46,Road Accident,Silk Board Jn,3,P3,2,MOPSO,St. Johns Medical,Base A2,13.4,MET
+74,15:19,Road Accident,Koramangala 4B,3,P3,4,MOPSO,St. Johns Medical,Base A2,4.2,MET
+75,08:05,Road Accident,Silk Board Jn,8,P2,2,MOPSO,St. Johns Medical,Base A2,17.6,MET
+76,17:08,Construction Injury,Bannerghatta Road,5,P2,2,MOPSO,Apollo Hospital,Base A1,24.2,MET
+77,22:07,Fire Accident,ORR Junction 14,7,P2,1,MOPSO,St. Johns Medical,Base A2,28.8,MET
+78,15:10,Fire Accident,Whitefield Main,8,P2,2,MOPSO,St. Johns Medical,Base B1,44.4,MET
+79,07:55,Road Accident,Electronic City Ph1,9,P1,2,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+80,16:04,Electrical Accident,Bannerghatta Road,4,P3,2,MOPSO,Apollo Hospital,Base A1,24.2,MET
+81,12:25,Earthquake/Collapse,Hosur Road,11,P1,1,NSGA-II,Fortis Hospital,Base B3,25.0,MET
+82,15:45,Construction Injury,Whitefield Main,6,P2,2,MOPSO,Manipal ORR,Base B1,17.5,MET
+83,19:48,Fire Accident,Hosur Road,5,P2,1,MOPSO,Fortis Hospital,Base B3,53.9,MET
+84,11:28,Industrial Accident,Electronic City Ph1,6,P2,1,MOPSO,Fortis Hospital,Base B3,36.3,MET
+85,08:30,Fire Accident,Koramangala 4B,7,P2,1,MOPSO,St. Johns Medical,Base A2,6.5,MET
+86,18:45,Fire Accident,Silk Board Jn,9,P1,1,NSGA-II,St. Johns Medical,Base A2,19.7,MET
+87,07:43,Road Accident,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,47.8,MET
+88,01:23,Industrial Accident,Bannerghatta Road,4,P3,1,MOPSO,Fortis Hospital,Base A1,8.7,MET
+89,12:21,Road Accident,Whitefield Main,10,P1,1,NSGA-II,St. Johns Medical,Base B1,36.1,MET
+90,13:55,Road Accident,Electronic City Ph1,12,P1,2,NSGA-II,Fortis Hospital,Base B3,24.8,MET
+91,06:03,Electrical Accident,Electronic City Ph1,6,P2,2,MOPSO,Fortis Hospital,Base B3,15.3,MET
+92,12:38,Road Accident,Hebbal Flyover,6,P2,1,MOPSO,Victoria Hospital,Base B2,19.4,MET
+93,23:44,Construction Injury,JP Nagar 5th Phase,6,P2,2,MOPSO,Apollo Hospital,Base A1,9.1,MET
+94,08:19,Road Accident,Silk Board Jn,6,P2,2,MOPSO,St. Johns Medical,Base A2,17.6,MET
+95,16:06,Fire Accident,Whitefield Main,8,P2,1,MOPSO,Fortis Hospital,Base B1,104.9,MISS
+96,11:54,Road Accident,Koramangala 4B,11,P1,1,NSGA-II,St. Johns Medical,Base A2,5.0,MET
+97,11:51,Road Accident,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,13.4,MET
+98,10:38,Industrial Accident,ORR Junction 14,8,P2,3,MOPSO,St. Johns Medical,Base A2,49.7,MET
+99,13:48,Fire Accident,Electronic City Ph1,5,P2,1,MOPSO,Fortis Hospital,Base B3,24.8,MET
+100,07:10,Earthquake/Collapse,ORR Junction 14,9,P1,5,NSGA-II,St. Johns Medical,Base A2,20.9,MET
+101,08:19,Road Accident,Koramangala 4B,4,P3,1,MOPSO,St. Johns Medical,Base A2,6.5,MET
+102,14:42,Road Accident,Marathahalli Bridge,6,P2,3,MOPSO,St. Johns Medical,Base B1,36.1,MET
+103,13:15,Road Accident,Koramangala 4B,7,P2,2,MOPSO,St. Johns Medical,Base A2,3.4,MET
+104,04:06,Road Accident,Electronic City Ph1,6,P2,3,MOPSO,Fortis Hospital,Base B3,15.3,MET
+105,11:45,Fire Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,13.4,MET
+106,17:56,Road Accident,Hosur Road,11,P1,1,NSGA-II,Fortis Hospital,Base B3,53.9,MET
+107,10:09,Road Accident,Koramangala 4B,6,P2,3,MOPSO,St. Johns Medical,Base A2,5.0,MET
+108,09:29,Fire Accident,Hebbal Flyover,7,P2,1,MOPSO,Victoria Hospital,Base B2,37.3,MET
+109,12:55,Road Accident,Hosur Road,6,P2,2,MOPSO,Fortis Hospital,Base B3,25.0,MET
+110,17:48,Road Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+111,09:10,Construction Injury,Electronic City Ph1,2,P3,1,MOPSO,Fortis Hospital,Base B3,47.8,MET
+112,17:15,Road Accident,Hebbal Flyover,8,P2,3,MOPSO,Victoria Hospital,Base B2,41.8,MET
+113,21:28,Earthquake/Collapse,Whitefield Main,6,P2,1,MOPSO,St. Johns Medical,Base B1,30.5,MET
+114,15:06,Fire Accident,ORR Junction 14,6,P2,1,MOPSO,St. Johns Medical,Base A2,41.9,MET
+115,07:39,Road Accident,Marathahalli Bridge,8,P2,5,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+116,07:31,Industrial Accident,Hebbal Flyover,5,P2,3,MOPSO,Columbia Asia,Base B2,6.0,MET
+117,18:43,Road Accident,Hebbal Flyover,8,P2,1,MOPSO,Victoria Hospital,Base B2,41.8,MET
+118,15:57,Fire Accident,Whitefield Main,9,P1,2,NSGA-II,St. Johns Medical,Base B1,44.4,MET
+119,15:59,Road Accident,Whitefield Main,8,P2,1,MOPSO,St. Johns Medical,Base B1,44.4,MET
+120,14:18,Electrical Accident,Bannerghatta Road,3,P3,1,MOPSO,Apollo Hospital,Base A1,11.3,MET
+121,13:41,Road Accident,Marathahalli Bridge,5,P2,1,MOPSO,St. Johns Medical,Base B1,36.1,MET
+122,08:54,Construction Injury,Electronic City Ph1,8,P2,1,MOPSO,Fortis Hospital,Base B3,47.8,MET
+123,10:35,Road Accident,JP Nagar 5th Phase,4,P3,2,MOPSO,Apollo Hospital,Base A1,15.8,MET
+124,11:48,Road Accident,Marathahalli Bridge,6,P2,2,MOPSO,St. Johns Medical,Base B1,52.7,MET
+125,20:04,Road Accident,Koramangala 4B,8,P2,1,MOPSO,St. Johns Medical,Base A2,2.9,MET
+126,18:59,Industrial Accident,Marathahalli Bridge,7,P2,1,MOPSO,Manipal ORR,Base B1,32.8,MET
+127,15:02,Industrial Accident,Marathahalli Bridge,8,P2,2,MOPSO,Manipal ORR,Base B1,18.8,MET
+128,15:48,Road Accident,JP Nagar 5th Phase,6,P2,1,MOPSO,Apollo Hospital,Base A1,13.3,MET
+129,10:46,Road Accident,ORR Junction 14,5,P2,1,MOPSO,St. Johns Medical,Base A2,49.7,MET
+130,06:54,Industrial Accident,Bannerghatta Road,4,P3,3,MOPSO,Fortis Hospital,Base A1,8.7,MET
+131,09:38,Road Accident,Marathahalli Bridge,6,P2,1,MOPSO,St. Johns Medical,Base B1,52.7,MET
+132,16:25,Earthquake/Collapse,Silk Board Jn,7,P2,2,MOPSO,St. Johns Medical,Base A2,19.7,MET
+133,12:30,Road Accident,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,9.2,MET
+134,09:26,Road Accident,Marathahalli Bridge,7,P2,1,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+135,10:35,Electrical Accident,Koramangala 4B,8,P2,1,MOPSO,St. Johns Medical,Base A2,5.0,MET
+136,15:18,Road Accident,Hosur Road,7,P2,1,MOPSO,Fortis Hospital,Base B3,30.8,MET
+137,14:53,Road Accident,JP Nagar 5th Phase,6,P2,1,MOPSO,Apollo Hospital,Base A1,10.8,MET
+138,21:01,Road Accident,Hebbal Flyover,7,P2,2,MOPSO,Victoria Hospital,Base B2,16.4,MET
+139,23:32,Earthquake/Collapse,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,7.8,MET
+140,09:49,Fire Accident,Bannerghatta Road,7,P2,1,MOPSO,Apollo Hospital,Base A1,16.4,MET
+141,17:20,Road Accident,Koramangala 4B,7,P2,2,MOPSO,St. Johns Medical,Base A2,7.3,MET
+142,15:20,Road Accident,Koramangala 4B,10,P1,1,NSGA-II,St. Johns Medical,Base A2,4.2,MET
+143,17:39,Road Accident,Whitefield Main,9,P1,4,NSGA-II,Fortis Hospital,Base B1,104.9,MISS
+144,13:54,Industrial Accident,Koramangala 4B,7,P2,2,MOPSO,St. Johns Medical,Base A2,3.4,MET
+145,13:08,Industrial Accident,Whitefield Main,9,P1,2,NSGA-II,St. Johns Medical,Base B1,36.1,MET
+146,18:53,Industrial Accident,Bannerghatta Road,6,P2,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+147,09:25,Road Accident,Marathahalli Bridge,8,P2,1,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+148,11:53,Fire Accident,Electronic City Ph1,8,P2,3,MOPSO,Fortis Hospital,Base B3,36.3,MET
+149,13:21,Industrial Accident,Koramangala 4B,7,P2,1,MOPSO,St. Johns Medical,Base A2,3.4,MET
+150,13:30,Road Accident,Silk Board Jn,9,P1,2,NSGA-II,St. Johns Medical,Base A2,9.2,MET
+151,16:40,Road Accident,ORR Junction 14,9,P1,2,NSGA-II,St. Johns Medical,Base A2,73.2,MISS
+152,08:02,Construction Injury,Hebbal Flyover,8,P2,1,MOPSO,Columbia Asia,Base B2,6.0,MET
+153,12:27,Earthquake/Collapse,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,24.8,MET
+154,15:26,Fire Accident,ORR Junction 14,10,P1,1,NSGA-II,St. Johns Medical,Base A2,41.9,MET
+155,10:16,Road Accident,Marathahalli Bridge,5,P2,4,MOPSO,St. Johns Medical,Base B1,52.7,MET
+156,11:37,Electrical Accident,JP Nagar 5th Phase,8,P2,1,MOPSO,Apollo Hospital,Base A1,15.8,MET
+157,15:45,Industrial Accident,JP Nagar 5th Phase,5,P2,2,MOPSO,Apollo Hospital,Base A1,13.3,MET
+158,10:20,Industrial Accident,JP Nagar 5th Phase,4,P3,1,MOPSO,Apollo Hospital,Base A1,15.8,MET
+159,17:45,Fire Accident,Whitefield Main,5,P2,2,MOPSO,Fortis Hospital,Base B1,104.9,MISS
+160,18:47,Industrial Accident,JP Nagar 5th Phase,8,P2,4,MOPSO,Apollo Hospital,Base A1,23.2,MET
+161,19:14,Road Accident,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+162,15:16,Road Accident,Silk Board Jn,4,P3,3,MOPSO,St. Johns Medical,Base A2,11.3,MET
+163,16:40,Electrical Accident,Electronic City Ph1,8,P2,5,MOPSO,Fortis Hospital,Base B3,53.5,MET
+164,18:41,Road Accident,Hosur Road,7,P2,1,MOPSO,Fortis Hospital,Base B3,53.9,MET
+165,17:16,Construction Injury,Bannerghatta Road,6,P2,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+166,11:20,Earthquake/Collapse,Silk Board Jn,9,P1,2,NSGA-II,St. Johns Medical,Base A2,13.4,MET
+167,08:54,Fire Accident,Hosur Road,6,P2,3,MOPSO,Fortis Hospital,Base B3,48.1,MET
+168,22:47,Fire Accident,Electronic City Ph1,12,P1,1,NSGA-II,Fortis Hospital,Base B3,21.0,MET
+169,15:37,Industrial Accident,Hosur Road,5,P2,8,MOPSO,Fortis Hospital,Base B3,30.8,MET
+170,08:53,Fire Accident,JP Nagar 5th Phase,3,P3,1,MOPSO,Apollo Hospital,Base A1,20.7,MET
+171,07:48,Road Accident,ORR Junction 14,7,P2,1,MOPSO,St. Johns Medical,Base A2,65.4,MISS
+172,15:08,Road Accident,Marathahalli Bridge,8,P2,2,MOPSO,St. Johns Medical,Base B1,44.4,MET
+173,08:53,Fire Accident,Whitefield Main,12,P1,2,NSGA-II,Fortis Hospital,Base B1,93.6,MISS
+174,16:05,Fire Accident,Hosur Road,7,P2,1,MOPSO,Fortis Hospital,Base B3,53.9,MET
+175,14:40,Construction Injury,ORR Junction 14,3,P3,2,MOPSO,Manipal ORR,Base A2,23.9,MET
+176,13:03,Industrial Accident,ORR Junction 14,6,P2,5,MOPSO,St. Johns Medical,Base A2,34.0,MET
+177,15:48,Road Accident,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,11.3,MET
+178,18:31,Construction Injury,Bannerghatta Road,3,P3,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+179,18:43,Road Accident,Silk Board Jn,10,P1,1,NSGA-II,St. Johns Medical,Base A2,19.7,MET
+180,23:04,Fire Accident,Hebbal Flyover,7,P2,2,MOPSO,Victoria Hospital,Base B2,16.4,MET
+181,09:02,Construction Injury,Electronic City Ph1,9,P1,2,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+182,20:34,Earthquake/Collapse,Hosur Road,8,P2,2,MOPSO,Fortis Hospital,Base B3,21.2,MET
+183,14:14,Construction Injury,JP Nagar 5th Phase,1,P3,2,MOPSO,Apollo Hospital,Base A1,10.8,MET
+184,16:33,Fire Accident,Electronic City Ph1,7,P2,5,MOPSO,Fortis Hospital,Base B3,53.5,MET
+185,18:47,Road Accident,Hosur Road,7,P2,1,MOPSO,Fortis Hospital,Base B3,53.9,MET
+186,11:33,Industrial Accident,JP Nagar 5th Phase,5,P2,5,MOPSO,Apollo Hospital,Base A1,15.8,MET
+187,08:29,Electrical Accident,Hosur Road,4,P3,1,MOPSO,Fortis Hospital,Base B3,48.1,MET
+188,20:35,Road Accident,Silk Board Jn,3,P3,1,MOPSO,St. Johns Medical,Base A2,7.8,MET
+189,18:46,Road Accident,JP Nagar 5th Phase,4,P3,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+190,15:49,Road Accident,Bannerghatta Road,4,P3,1,MOPSO,Apollo Hospital,Base A1,13.8,MET
+191,15:06,Industrial Accident,Hosur Road,6,P2,2,MOPSO,Fortis Hospital,Base B3,30.8,MET
+192,14:00,Fire Accident,Hosur Road,8,P2,1,MOPSO,Fortis Hospital,Base B3,25.0,MET
+193,09:37,Road Accident,JP Nagar 5th Phase,8,P2,2,MOPSO,Apollo Hospital,Base A1,15.8,MET
+194,15:22,Electrical Accident,JP Nagar 5th Phase,5,P2,2,MOPSO,Apollo Hospital,Base A1,13.3,MET
+195,17:59,Industrial Accident,Hebbal Flyover,5,P2,2,MOPSO,Columbia Asia,Base B2,6.7,MET
+196,19:04,Industrial Accident,Hosur Road,2,P3,5,MOPSO,Fortis Hospital,Base B3,53.9,MET
+197,05:06,Fire Accident,JP Nagar 5th Phase,5,P2,1,MOPSO,Fortis Hospital,Base A1,8.8,MET
+198,06:16,Construction Injury,Hosur Road,9,P1,1,NSGA-II,Fortis Hospital,Base B3,15.4,MET
+199,08:20,Fire Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,17.6,MET
+200,04:13,Road Accident,Electronic City Ph1,5,P2,1,MOPSO,Fortis Hospital,Base B3,15.3,MET
+201,21:13,Fire Accident,Silk Board Jn,5,P2,2,MOPSO,St. Johns Medical,Base A2,7.8,MET
+202,16:06,Industrial Accident,Whitefield Main,9,P1,3,NSGA-II,Fortis Hospital,Base B1,104.9,MISS
+203,07:33,Industrial Accident,Koramangala 4B,8,P2,1,MOPSO,St. Johns Medical,Base A2,6.5,MET
+204,11:10,Road Accident,Marathahalli Bridge,11,P1,1,NSGA-II,St. Johns Medical,Base B1,52.7,MET
+205,21:55,Fire Accident,Whitefield Main,6,P2,3,MOPSO,St. Johns Medical,Base B1,30.5,MET
+206,08:53,Earthquake/Collapse,ORR Junction 14,9,P1,2,NSGA-II,St. Johns Medical,Base A2,65.4,MISS
+207,11:36,Earthquake/Collapse,Hebbal Flyover,11,P1,1,NSGA-II,Victoria Hospital,Base B2,28.3,MET
+208,07:25,Industrial Accident,JP Nagar 5th Phase,8,P2,6,MOPSO,Fortis Hospital,Base A1,8.8,MET
+209,07:09,Industrial Accident,Whitefield Main,4,P3,1,MOPSO,Manipal ORR,Base B1,8.7,MET
+210,18:48,Road Accident,Whitefield Main,10,P1,1,NSGA-II,Fortis Hospital,Base B1,104.9,MISS
+211,16:04,Fire Accident,Whitefield Main,8,P2,3,MOPSO,Fortis Hospital,Base B1,104.9,MISS
+212,08:52,Road Accident,Bannerghatta Road,9,P1,2,NSGA-II,Apollo Hospital,Base A1,21.6,MET
+213,08:53,Fire Accident,ORR Junction 14,5,P2,5,MOPSO,St. Johns Medical,Base A2,65.4,MISS
+214,14:09,Road Accident,Whitefield Main,10,P1,2,NSGA-II,St. Johns Medical,Base B1,36.1,MET
+215,18:21,Road Accident,Electronic City Ph1,7,P2,3,MOPSO,Fortis Hospital,Base B3,53.5,MET
+216,22:50,Fire Accident,Hosur Road,10,P1,2,NSGA-II,Fortis Hospital,Base B3,21.2,MET
+217,01:18,Industrial Accident,Marathahalli Bridge,4,P3,1,MOPSO,Manipal ORR,Base B1,9.4,MET
+218,15:07,Industrial Accident,Hosur Road,4,P3,1,MOPSO,Fortis Hospital,Base B3,30.8,MET
+219,08:56,Earthquake/Collapse,JP Nagar 5th Phase,8,P2,1,MOPSO,Apollo Hospital,Base A1,20.7,MET
+220,18:49,Industrial Accident,ORR Junction 14,6,P2,1,MOPSO,Manipal ORR,Base A2,51.5,MET
+221,11:48,Earthquake/Collapse,ORR Junction 14,8,P2,1,MOPSO,St. Johns Medical,Base A2,49.7,MET
+222,07:56,Fire Accident,Bannerghatta Road,6,P2,1,MOPSO,Apollo Hospital,Base A1,21.6,MET
+223,12:37,Road Accident,Koramangala 4B,5,P2,2,MOPSO,St. Johns Medical,Base A2,3.4,MET
+224,17:49,Road Accident,Whitefield Main,10,P1,2,NSGA-II,Fortis Hospital,Base B1,104.9,MISS
+225,18:22,Road Accident,Koramangala 4B,8,P2,1,MOPSO,St. Johns Medical,Base A2,7.3,MET
+226,07:27,Construction Injury,Koramangala 4B,5,P2,1,MOPSO,St. Johns Medical,Base A2,2.1,MET
+227,11:31,Electrical Accident,Hosur Road,7,P2,3,MOPSO,Fortis Hospital,Base B3,36.6,MET
+228,15:13,Road Accident,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,30.6,MET
+229,06:22,Construction Injury,Hebbal Flyover,7,P2,5,MOPSO,Victoria Hospital,Base B2,11.9,MET
+230,11:26,Electrical Accident,ORR Junction 14,4,P3,1,MOPSO,Manipal ORR,Base A2,35.0,MET
+231,17:25,Road Accident,Hebbal Flyover,7,P2,2,MOPSO,Victoria Hospital,Base B2,41.8,MET
+232,18:31,Road Accident,Koramangala 4B,6,P2,1,MOPSO,St. Johns Medical,Base A2,7.3,MET
+233,12:47,Fire Accident,JP Nagar 5th Phase,8,P2,1,MOPSO,Apollo Hospital,Base A1,10.8,MET
+234,21:29,Road Accident,Silk Board Jn,12,P1,1,NSGA-II,St. Johns Medical,Base A2,7.8,MET
+235,18:50,Industrial Accident,Whitefield Main,6,P2,1,MOPSO,Manipal ORR,Base B1,30.6,MET
+236,19:26,Road Accident,Marathahalli Bridge,4,P3,1,MOPSO,St. Johns Medical,Base B1,77.6,MISS
+237,07:01,Industrial Accident,ORR Junction 14,6,P2,1,MOPSO,St. Johns Medical,Base A2,20.9,MET
+238,12:12,Earthquake/Collapse,Koramangala 4B,8,P2,1,MOPSO,St. Johns Medical,Base A2,3.4,MET
+239,15:00,Construction Injury,JP Nagar 5th Phase,1,P3,2,MOPSO,Apollo Hospital,Base A1,13.3,MET
+240,06:07,Road Accident,Electronic City Ph1,10,P1,2,NSGA-II,Fortis Hospital,Base B3,15.3,MET
+241,07:49,Fire Accident,Bannerghatta Road,3,P3,1,MOPSO,Apollo Hospital,Base A1,21.6,MET
+242,08:47,Fire Accident,Marathahalli Bridge,6,P2,1,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+243,18:21,Fire Accident,JP Nagar 5th Phase,8,P2,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+244,07:36,Industrial Accident,Marathahalli Bridge,7,P2,2,MOPSO,Manipal ORR,Base B1,29.3,MET
+245,15:59,Electrical Accident,Electronic City Ph1,5,P2,1,MOPSO,Fortis Hospital,Base B3,30.6,MET
+246,18:50,Electrical Accident,Bannerghatta Road,4,P3,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+247,23:55,Industrial Accident,Whitefield Main,4,P3,3,MOPSO,Manipal ORR,Base B1,12.0,MET
+248,17:52,Road Accident,Hosur Road,9,P1,3,NSGA-II,Fortis Hospital,Base B3,53.9,MET
+249,23:25,Road Accident,Hosur Road,9,P1,2,NSGA-II,Fortis Hospital,Base B3,21.2,MET
+250,09:22,Road Accident,Bannerghatta Road,7,P2,1,MOPSO,Apollo Hospital,Base A1,21.6,MET
+251,09:05,Fire Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,17.6,MET
+252,07:47,Industrial Accident,Bannerghatta Road,7,P2,4,MOPSO,Apollo Hospital,Base A1,21.6,MET
+253,14:48,Road Accident,JP Nagar 5th Phase,8,P2,2,MOPSO,Apollo Hospital,Base A1,10.8,MET
+254,18:36,Fire Accident,Koramangala 4B,10,P1,2,NSGA-II,St. Johns Medical,Base A2,7.3,MET
+255,14:51,Electrical Accident,ORR Junction 14,8,P2,3,MOPSO,St. Johns Medical,Base A2,34.0,MET
+256,19:37,Industrial Accident,Marathahalli Bridge,4,P3,1,MOPSO,Manipal ORR,Base B1,32.8,MET
+257,08:12,Construction Injury,JP Nagar 5th Phase,6,P2,1,MOPSO,Apollo Hospital,Base A1,20.7,MET
+258,17:04,Fire Accident,Koramangala 4B,10,P1,3,NSGA-II,St. Johns Medical,Base A2,7.3,MET
+259,20:02,Industrial Accident,Koramangala 4B,7,P2,1,MOPSO,St. Johns Medical,Base A2,2.9,MET
+260,14:37,Fire Accident,Whitefield Main,10,P1,1,NSGA-II,St. Johns Medical,Base B1,36.1,MET
+261,16:19,Road Accident,Marathahalli Bridge,5,P2,3,MOPSO,St. Johns Medical,Base B1,77.6,MISS
+262,08:16,Construction Injury,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,17.6,MET
+263,11:44,Road Accident,JP Nagar 5th Phase,3,P3,2,MOPSO,Apollo Hospital,Base A1,15.8,MET
+264,18:33,Road Accident,Electronic City Ph1,9,P1,1,NSGA-II,Fortis Hospital,Base B3,53.5,MET
+265,07:11,Road Accident,Whitefield Main,6,P2,1,MOPSO,St. Johns Medical,Base B1,22.2,MET
+266,08:13,Road Accident,ORR Junction 14,12,P1,1,NSGA-II,St. Johns Medical,Base A2,65.4,MISS
+267,12:38,Road Accident,Marathahalli Bridge,1,P3,1,MOPSO,St. Johns Medical,Base B1,36.1,MET
+268,20:26,Road Accident,Hebbal Flyover,8,P2,1,MOPSO,Victoria Hospital,Base B2,16.4,MET
+269,15:42,Road Accident,Silk Board Jn,3,P3,1,MOPSO,St. Johns Medical,Base A2,11.3,MET
+270,13:14,Industrial Accident,Whitefield Main,8,P2,2,MOPSO,Manipal ORR,Base B1,14.2,MET
+271,23:47,Industrial Accident,Bannerghatta Road,6,P2,3,MOPSO,Fortis Hospital,Base A1,11.9,MET
+272,07:01,Industrial Accident,Whitefield Main,7,P2,4,MOPSO,St. Johns Medical,Base B1,22.2,MET
+273,17:15,Industrial Accident,Electronic City Ph1,6,P2,2,MOPSO,Fortis Hospital,Base B3,53.5,MET
+274,08:18,Road Accident,Whitefield Main,12,P1,2,NSGA-II,Fortis Hospital,Base B1,93.6,MISS
+275,14:06,Road Accident,Whitefield Main,7,P2,2,MOPSO,St. Johns Medical,Base B1,36.1,MET
+276,00:44,Construction Injury,Bannerghatta Road,7,P2,2,MOPSO,Fortis Hospital,Base A1,8.7,MET
+277,13:53,Industrial Accident,Koramangala 4B,7,P2,2,MOPSO,St. Johns Medical,Base A2,3.4,MET
+278,06:36,Road Accident,Hosur Road,5,P2,1,MOPSO,Fortis Hospital,Base B3,15.4,MET
+279,11:04,Road Accident,Koramangala 4B,7,P2,2,MOPSO,St. Johns Medical,Base A2,5.0,MET
+280,07:46,Road Accident,Marathahalli Bridge,8,P2,3,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+281,10:43,Road Accident,Hosur Road,8,P2,2,MOPSO,Fortis Hospital,Base B3,36.6,MET
+282,08:52,Construction Injury,Hosur Road,9,P1,1,NSGA-II,Fortis Hospital,Base B3,48.1,MET
+283,21:02,Road Accident,Hebbal Flyover,8,P2,3,MOPSO,Victoria Hospital,Base B2,16.4,MET
+284,19:54,Road Accident,Hebbal Flyover,8,P2,1,MOPSO,Victoria Hospital,Base B2,41.8,MET
+285,13:23,Road Accident,Silk Board Jn,7,P2,2,MOPSO,St. Johns Medical,Base A2,9.2,MET
+286,16:12,Road Accident,Whitefield Main,6,P2,1,MOPSO,Fortis Hospital,Base B1,104.9,MISS
+287,16:11,Industrial Accident,Koramangala 4B,8,P2,1,MOPSO,St. Johns Medical,Base A2,7.3,MET
+288,15:34,Fire Accident,JP Nagar 5th Phase,11,P1,2,NSGA-II,Apollo Hospital,Base A1,13.3,MET
+289,11:56,Road Accident,Whitefield Main,8,P2,1,MOPSO,St. Johns Medical,Base B1,52.7,MET
+290,07:35,Fire Accident,Electronic City Ph1,12,P1,2,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+291,14:41,Road Accident,Hosur Road,12,P1,1,NSGA-II,Fortis Hospital,Base B3,25.0,MET
+292,15:00,Road Accident,Hebbal Flyover,1,P3,3,MOPSO,Victoria Hospital,Base B2,23.9,MET
+293,18:08,Construction Injury,JP Nagar 5th Phase,8,P2,2,MOPSO,Apollo Hospital,Base A1,23.2,MET
+294,08:34,Road Accident,Electronic City Ph1,6,P2,1,MOPSO,Fortis Hospital,Base B3,47.8,MET
+295,15:27,Construction Injury,Marathahalli Bridge,4,P3,1,MOPSO,Manipal ORR,Base B1,18.8,MET
+296,12:44,Road Accident,Bannerghatta Road,6,P2,2,MOPSO,Apollo Hospital,Base A1,11.3,MET
+297,16:34,Road Accident,Koramangala 4B,10,P1,1,NSGA-II,St. Johns Medical,Base A2,7.3,MET
+298,15:36,Construction Injury,Hosur Road,12,P1,2,NSGA-II,Fortis Hospital,Base B3,30.8,MET
+299,08:01,Road Accident,Hebbal Flyover,6,P2,1,MOPSO,Victoria Hospital,Base B2,37.3,MET
+300,17:57,Road Accident,Marathahalli Bridge,9,P1,3,NSGA-II,St. Johns Medical,Base B1,77.6,MISS
+301,14:23,Construction Injury,JP Nagar 5th Phase,6,P2,1,MOPSO,Apollo Hospital,Base A1,10.8,MET
+302,23:30,Road Accident,Koramangala 4B,4,P3,1,MOPSO,St. Johns Medical,Base A2,2.9,MET
+303,06:09,Electrical Accident,Bannerghatta Road,5,P2,1,MOPSO,Fortis Hospital,Base A1,8.7,MET
+304,15:31,Road Accident,Whitefield Main,10,P1,1,NSGA-II,St. Johns Medical,Base B1,44.4,MET
+305,13:54,Road Accident,JP Nagar 5th Phase,5,P2,1,MOPSO,Apollo Hospital,Base A1,10.8,MET
+306,18:36,Industrial Accident,JP Nagar 5th Phase,2,P3,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+307,06:33,Road Accident,Bannerghatta Road,9,P1,2,NSGA-II,Fortis Hospital,Base A1,8.7,MET
+308,22:39,Fire Accident,Electronic City Ph1,5,P2,3,MOPSO,Fortis Hospital,Base B3,21.0,MET
+309,11:47,Road Accident,Electronic City Ph1,10,P1,1,NSGA-II,Fortis Hospital,Base B3,36.3,MET
+310,10:15,Industrial Accident,JP Nagar 5th Phase,7,P2,1,MOPSO,Apollo Hospital,Base A1,15.8,MET
+311,17:48,Road Accident,JP Nagar 5th Phase,10,P1,1,NSGA-II,Apollo Hospital,Base A1,23.2,MET
+312,18:14,Road Accident,Whitefield Main,5,P2,1,MOPSO,Fortis Hospital,Base B1,104.9,MISS
+313,09:52,Fire Accident,Marathahalli Bridge,9,P1,1,NSGA-II,St. Johns Medical,Base B1,52.7,MET
+314,15:51,Road Accident,JP Nagar 5th Phase,5,P2,1,MOPSO,Apollo Hospital,Base A1,13.3,MET
+315,07:32,Road Accident,Hosur Road,4,P3,1,MOPSO,Fortis Hospital,Base B3,48.1,MET
+316,12:32,Construction Injury,Electronic City Ph1,6,P2,5,MOPSO,Fortis Hospital,Base B3,24.8,MET
+317,11:13,Road Accident,Hosur Road,5,P2,1,MOPSO,Fortis Hospital,Base B3,36.6,MET
+318,20:33,Road Accident,Koramangala 4B,7,P2,3,MOPSO,St. Johns Medical,Base A2,2.9,MET
+319,13:15,Construction Injury,Bannerghatta Road,7,P2,2,MOPSO,Apollo Hospital,Base A1,11.3,MET
+320,07:45,Electrical Accident,Hebbal Flyover,5,P2,1,MOPSO,Columbia Asia,Base B2,6.0,MET
+321,22:00,Road Accident,Bannerghatta Road,11,P1,2,NSGA-II,Fortis Hospital,Base A1,11.9,MET
+322,04:33,Road Accident,Electronic City Ph1,9,P1,1,NSGA-II,Fortis Hospital,Base B3,15.3,MET
+323,15:21,Road Accident,Koramangala 4B,4,P3,2,MOPSO,St. Johns Medical,Base A2,4.2,MET
+324,18:17,Construction Injury,Marathahalli Bridge,4,P3,3,MOPSO,Manipal ORR,Base B1,32.8,MET
+325,16:32,Road Accident,JP Nagar 5th Phase,11,P1,5,NSGA-II,Apollo Hospital,Base A1,23.2,MET
+326,16:13,Fire Accident,Whitefield Main,10,P1,1,NSGA-II,Fortis Hospital,Base B1,104.9,MISS
+327,13:23,Fire Accident,ORR Junction 14,9,P1,1,NSGA-II,St. Johns Medical,Base A2,34.0,MET
+328,18:41,Electrical Accident,Hosur Road,4,P3,3,MOPSO,Fortis Hospital,Base B3,53.9,MET
+329,13:34,Industrial Accident,ORR Junction 14,7,P2,1,MOPSO,St. Johns Medical,Base A2,34.0,MET
+330,08:50,Industrial Accident,Hosur Road,7,P2,2,MOPSO,Fortis Hospital,Base B3,48.1,MET
+331,12:04,Electrical Accident,Koramangala 4B,4,P3,1,MOPSO,St. Johns Medical,Base A2,3.4,MET
+332,12:03,Road Accident,Electronic City Ph1,8,P2,1,MOPSO,Fortis Hospital,Base B3,24.8,MET
+333,13:46,Fire Accident,Whitefield Main,7,P2,1,MOPSO,St. Johns Medical,Base B1,36.1,MET
+334,08:32,Industrial Accident,Bannerghatta Road,6,P2,1,MOPSO,Apollo Hospital,Base A1,21.6,MET
+335,16:09,Road Accident,JP Nagar 5th Phase,8,P2,2,MOPSO,Apollo Hospital,Base A1,23.2,MET
+336,08:57,Earthquake/Collapse,Koramangala 4B,11,P1,1,NSGA-II,St. Johns Medical,Base A2,6.5,MET
+337,13:23,Road Accident,ORR Junction 14,6,P2,2,MOPSO,St. Johns Medical,Base A2,34.0,MET
+338,23:11,Industrial Accident,Silk Board Jn,7,P2,2,MOPSO,St. Johns Medical,Base A2,7.8,MET
+339,09:58,Fire Accident,ORR Junction 14,9,P1,2,NSGA-II,St. Johns Medical,Base A2,49.7,MET
+340,15:12,Road Accident,Bannerghatta Road,9,P1,2,NSGA-II,Apollo Hospital,Base A1,13.8,MET
+341,10:53,Electrical Accident,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,36.3,MET
+342,08:53,Road Accident,JP Nagar 5th Phase,8,P2,1,MOPSO,Apollo Hospital,Base A1,20.7,MET
+343,20:22,Road Accident,Koramangala 4B,5,P2,1,MOPSO,St. Johns Medical,Base A2,2.9,MET
+344,09:32,Construction Injury,ORR Junction 14,9,P1,2,NSGA-II,St. Johns Medical,Base A2,49.7,MET
+345,07:47,Road Accident,Marathahalli Bridge,12,P1,1,NSGA-II,St. Johns Medical,Base B1,69.3,MISS
+346,17:05,Fire Accident,Bannerghatta Road,4,P3,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+347,15:39,Electrical Accident,Whitefield Main,2,P3,3,MOPSO,Manipal ORR,Base B1,17.5,MET
+348,06:41,Road Accident,Whitefield Main,7,P2,1,MOPSO,St. Johns Medical,Base B1,22.2,MET
+349,08:04,Electrical Accident,Koramangala 4B,5,P2,3,MOPSO,St. Johns Medical,Base A2,6.5,MET
+350,15:31,Industrial Accident,Electronic City Ph1,7,P2,1,MOPSO,Fortis Hospital,Base B3,30.6,MET
+351,16:02,Road Accident,ORR Junction 14,3,P3,4,MOPSO,St. Johns Medical,Base A2,73.2,MISS
+352,16:49,Road Accident,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+353,19:13,Fire Accident,Bannerghatta Road,9,P1,2,NSGA-II,Apollo Hospital,Base A1,24.2,MET
+354,14:19,Industrial Accident,Hosur Road,3,P3,1,MOPSO,Fortis Hospital,Base B3,25.0,MET
+355,19:57,Fire Accident,Bannerghatta Road,9,P1,1,NSGA-II,Apollo Hospital,Base A1,24.2,MET
+356,20:55,Road Accident,Koramangala 4B,10,P1,4,NSGA-II,St. Johns Medical,Base A2,2.9,MET
+357,23:34,Fire Accident,Hebbal Flyover,8,P2,3,MOPSO,Victoria Hospital,Base B2,16.4,MET
+358,18:55,Road Accident,Hebbal Flyover,8,P2,1,MOPSO,Victoria Hospital,Base B2,41.8,MET
+359,18:19,Road Accident,ORR Junction 14,9,P1,2,NSGA-II,St. Johns Medical,Base A2,73.2,MISS
+360,08:54,Road Accident,Hosur Road,6,P2,1,MOPSO,Fortis Hospital,Base B3,48.1,MET
+361,18:02,Electrical Accident,Whitefield Main,7,P2,2,MOPSO,Manipal ORR,Base B1,30.6,MET
+362,22:05,Road Accident,Bannerghatta Road,8,P2,3,MOPSO,Fortis Hospital,Base A1,11.9,MET
+363,10:25,Road Accident,Bannerghatta Road,7,P2,2,MOPSO,Apollo Hospital,Base A1,16.4,MET
+364,08:03,Construction Injury,ORR Junction 14,5,P2,1,MOPSO,St. Johns Medical,Base A2,65.4,MISS
+365,09:25,Construction Injury,Hebbal Flyover,8,P2,1,MOPSO,Columbia Asia,Base B2,6.0,MET
+366,17:57,Road Accident,Koramangala 4B,9,P1,3,NSGA-II,St. Johns Medical,Base A2,7.3,MET
+367,10:11,Electrical Accident,Silk Board Jn,12,P1,1,NSGA-II,St. Johns Medical,Base A2,13.4,MET
+368,14:49,Construction Injury,Hebbal Flyover,8,P2,2,MOPSO,Victoria Hospital,Base B2,19.4,MET
+369,04:26,Construction Injury,JP Nagar 5th Phase,4,P3,1,MOPSO,Fortis Hospital,Base A1,8.8,MET
+370,22:09,Road Accident,ORR Junction 14,9,P1,1,NSGA-II,St. Johns Medical,Base A2,28.8,MET
+371,21:14,Construction Injury,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,7.8,MET
+372,07:10,Construction Injury,Electronic City Ph1,8,P2,1,MOPSO,Fortis Hospital,Base B3,15.3,MET
+373,07:39,Industrial Accident,Marathahalli Bridge,9,P1,2,NSGA-II,St. Johns Medical,Base B1,69.3,MISS
+374,18:34,Construction Injury,Silk Board Jn,8,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+375,08:39,Construction Injury,Whitefield Main,7,P2,5,MOPSO,Manipal ORR,Base B1,27.3,MET
+376,18:49,Road Accident,Silk Board Jn,12,P1,2,NSGA-II,St. Johns Medical,Base A2,19.7,MET
+377,14:43,Earthquake/Collapse,ORR Junction 14,6,P2,1,MOPSO,St. Johns Medical,Base A2,34.0,MET
+378,16:34,Earthquake/Collapse,Whitefield Main,8,P2,4,MOPSO,Fortis Hospital,Base B1,104.9,MISS
+379,20:01,Construction Injury,Koramangala 4B,7,P2,2,MOPSO,St. Johns Medical,Base A2,2.9,MET
+380,08:30,Industrial Accident,ORR Junction 14,8,P2,2,MOPSO,St. Johns Medical,Base A2,65.4,MISS
+381,23:12,Road Accident,Silk Board Jn,5,P2,1,MOPSO,St. Johns Medical,Base A2,7.8,MET
+382,08:53,Road Accident,Marathahalli Bridge,7,P2,3,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+383,12:02,Construction Injury,Hosur Road,5,P2,1,MOPSO,Fortis Hospital,Base B3,25.0,MET
+384,15:27,Fire Accident,Bannerghatta Road,10,P1,2,NSGA-II,Apollo Hospital,Base A1,13.8,MET
+385,07:28,Road Accident,Whitefield Main,5,P2,3,MOPSO,St. Johns Medical,Base B1,22.2,MET
+386,05:29,Fire Accident,Hosur Road,7,P2,6,MOPSO,Fortis Hospital,Base B3,15.4,MET
+387,05:02,Road Accident,Marathahalli Bridge,5,P2,1,MOPSO,St. Johns Medical,Base B1,22.2,MET
+388,08:45,Industrial Accident,Whitefield Main,6,P2,1,MOPSO,Manipal ORR,Base B1,27.3,MET
+389,09:07,Road Accident,JP Nagar 5th Phase,7,P2,2,MOPSO,Apollo Hospital,Base A1,20.7,MET
+390,18:26,Electrical Accident,Electronic City Ph1,6,P2,2,MOPSO,Fortis Hospital,Base B3,53.5,MET
+391,15:51,Fire Accident,Electronic City Ph1,9,P1,1,NSGA-II,Fortis Hospital,Base B3,30.6,MET
+392,17:50,Road Accident,Koramangala 4B,8,P2,2,MOPSO,St. Johns Medical,Base A2,7.3,MET
+393,16:52,Industrial Accident,Electronic City Ph1,4,P3,1,MOPSO,Fortis Hospital,Base B3,53.5,MET
+394,15:37,Fire Accident,Bannerghatta Road,10,P1,2,NSGA-II,Apollo Hospital,Base A1,13.8,MET
+395,12:40,Construction Injury,Whitefield Main,6,P2,1,MOPSO,Manipal ORR,Base B1,14.2,MET
+396,07:20,Construction Injury,Marathahalli Bridge,5,P2,1,MOPSO,St. Johns Medical,Base B1,22.2,MET
+397,18:59,Road Accident,Silk Board Jn,11,P1,1,NSGA-II,St. Johns Medical,Base A2,19.7,MET
+398,07:45,Fire Accident,Hosur Road,6,P2,2,MOPSO,Fortis Hospital,Base B3,48.1,MET
+399,21:49,Industrial Accident,Hebbal Flyover,11,P1,1,NSGA-II,Victoria Hospital,Base B2,16.4,MET
+400,08:15,Road Accident,Hosur Road,9,P1,1,NSGA-II,Fortis Hospital,Base B3,48.1,MET
+401,18:36,Fire Accident,Hosur Road,10,P1,1,NSGA-II,Fortis Hospital,Base B3,53.9,MET
+402,11:43,Fire Accident,JP Nagar 5th Phase,8,P2,2,MOPSO,Apollo Hospital,Base A1,15.8,MET
+403,13:01,Fire Accident,Electronic City Ph1,5,P2,1,MOPSO,Fortis Hospital,Base B3,24.8,MET
+404,08:27,Industrial Accident,Hebbal Flyover,4,P3,1,MOPSO,Columbia Asia,Base B2,6.0,MET
+405,13:55,Road Accident,Hebbal Flyover,12,P1,1,NSGA-II,Victoria Hospital,Base B2,19.4,MET
+406,09:17,Road Accident,Electronic City Ph1,12,P1,2,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+407,09:16,Road Accident,Whitefield Main,6,P2,3,MOPSO,Fortis Hospital,Base B1,93.6,MISS
+408,14:26,Fire Accident,Electronic City Ph1,7,P2,4,MOPSO,Fortis Hospital,Base B3,24.8,MET
+409,09:12,Road Accident,Silk Board Jn,6,P2,2,MOPSO,St. Johns Medical,Base A2,17.6,MET
+410,14:34,Earthquake/Collapse,Electronic City Ph1,9,P1,1,NSGA-II,Fortis Hospital,Base B3,24.8,MET
+411,08:47,Industrial Accident,Electronic City Ph1,10,P1,3,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+412,15:39,Fire Accident,Koramangala 4B,5,P2,1,MOPSO,St. Johns Medical,Base A2,4.2,MET
+413,18:40,Road Accident,Koramangala 4B,8,P2,2,MOPSO,St. Johns Medical,Base A2,7.3,MET
+414,12:53,Industrial Accident,Koramangala 4B,6,P2,3,MOPSO,St. Johns Medical,Base A2,3.4,MET
+415,10:34,Fire Accident,Hosur Road,8,P2,5,MOPSO,Fortis Hospital,Base B3,36.6,MET
+416,15:29,Road Accident,Hebbal Flyover,2,P3,1,MOPSO,Victoria Hospital,Base B2,23.9,MET
+417,11:25,Road Accident,JP Nagar 5th Phase,7,P2,1,MOPSO,Apollo Hospital,Base A1,15.8,MET
+418,06:04,Fire Accident,Bannerghatta Road,11,P1,4,NSGA-II,Fortis Hospital,Base A1,8.7,MET
+419,11:24,Fire Accident,Marathahalli Bridge,10,P1,1,NSGA-II,St. Johns Medical,Base B1,52.7,MET
+420,03:38,Earthquake/Collapse,Marathahalli Bridge,7,P2,1,MOPSO,St. Johns Medical,Base B1,22.2,MET
+421,08:30,Road Accident,Electronic City Ph1,7,P2,4,MOPSO,Fortis Hospital,Base B3,47.8,MET
+422,00:53,Road Accident,JP Nagar 5th Phase,6,P2,2,MOPSO,Fortis Hospital,Base A1,8.8,MET
+423,06:16,Industrial Accident,Hosur Road,8,P2,2,MOPSO,Fortis Hospital,Base B3,15.4,MET
+424,06:07,Road Accident,Electronic City Ph1,4,P3,1,MOPSO,Fortis Hospital,Base B3,15.3,MET
+425,11:35,Earthquake/Collapse,Koramangala 4B,9,P1,4,NSGA-II,St. Johns Medical,Base A2,5.0,MET
+426,19:37,Road Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+427,14:45,Industrial Accident,Hebbal Flyover,8,P2,3,MOPSO,Victoria Hospital,Base B2,19.4,MET
+428,17:08,Road Accident,Electronic City Ph1,11,P1,2,NSGA-II,Fortis Hospital,Base B3,53.5,MET
+429,10:16,Fire Accident,JP Nagar 5th Phase,7,P2,1,MOPSO,Apollo Hospital,Base A1,15.8,MET
+430,09:28,Earthquake/Collapse,Bannerghatta Road,7,P2,3,MOPSO,Apollo Hospital,Base A1,21.6,MET
+431,15:02,Road Accident,Bannerghatta Road,7,P2,1,MOPSO,Apollo Hospital,Base A1,13.8,MET
+432,06:38,Electrical Accident,ORR Junction 14,7,P2,2,MOPSO,St. Johns Medical,Base A2,20.9,MET
+433,19:53,Road Accident,Marathahalli Bridge,8,P2,3,MOPSO,St. Johns Medical,Base B1,77.6,MISS
+434,14:58,Road Accident,Whitefield Main,7,P2,2,MOPSO,St. Johns Medical,Base B1,36.1,MET
+435,19:37,Fire Accident,JP Nagar 5th Phase,6,P2,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+436,18:07,Industrial Accident,ORR Junction 14,4,P3,1,MOPSO,Manipal ORR,Base A2,51.5,MET
+437,12:43,Road Accident,Bannerghatta Road,9,P1,3,NSGA-II,Apollo Hospital,Base A1,11.3,MET
+438,16:39,Road Accident,Koramangala 4B,5,P2,1,MOPSO,St. Johns Medical,Base A2,7.3,MET
+439,13:28,Construction Injury,Bannerghatta Road,1,P3,1,MOPSO,Apollo Hospital,Base A1,11.3,MET
+440,11:47,Road Accident,Koramangala 4B,10,P1,4,NSGA-II,St. Johns Medical,Base A2,5.0,MET
+441,15:05,Road Accident,Electronic City Ph1,9,P1,1,NSGA-II,Fortis Hospital,Base B3,30.6,MET
+442,22:30,Road Accident,ORR Junction 14,9,P1,2,NSGA-II,St. Johns Medical,Base A2,28.8,MET
+443,23:44,Fire Accident,ORR Junction 14,8,P2,1,MOPSO,St. Johns Medical,Base A2,28.8,MET
+444,19:56,Road Accident,Hebbal Flyover,6,P2,1,MOPSO,Victoria Hospital,Base B2,41.8,MET
+445,07:42,Construction Injury,Hosur Road,7,P2,4,MOPSO,Fortis Hospital,Base B3,48.1,MET
+446,14:35,Construction Injury,Silk Board Jn,9,P1,1,NSGA-II,St. Johns Medical,Base A2,9.2,MET
+447,12:30,Road Accident,Marathahalli Bridge,10,P1,1,NSGA-II,St. Johns Medical,Base B1,36.1,MET
+448,16:14,Fire Accident,ORR Junction 14,12,P1,2,NSGA-II,St. Johns Medical,Base A2,73.2,MISS
+449,08:04,Industrial Accident,Silk Board Jn,8,P2,5,MOPSO,St. Johns Medical,Base A2,17.6,MET
+450,08:13,Industrial Accident,Whitefield Main,4,P3,4,MOPSO,Manipal ORR,Base B1,27.3,MET
+451,09:42,Road Accident,Marathahalli Bridge,7,P2,1,MOPSO,St. Johns Medical,Base B1,52.7,MET
+452,09:06,Road Accident,Marathahalli Bridge,8,P2,1,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+453,23:18,Road Accident,Hebbal Flyover,7,P2,3,MOPSO,Victoria Hospital,Base B2,16.4,MET
+454,14:57,Road Accident,Whitefield Main,8,P2,2,MOPSO,St. Johns Medical,Base B1,36.1,MET
+455,09:41,Road Accident,Electronic City Ph1,2,P3,1,MOPSO,Fortis Hospital,Base B3,36.3,MET
+456,16:22,Road Accident,Hebbal Flyover,7,P2,1,MOPSO,Victoria Hospital,Base B2,41.8,MET
+457,15:34,Industrial Accident,Whitefield Main,5,P2,4,MOPSO,Manipal ORR,Base B1,17.5,MET
+458,19:00,Road Accident,JP Nagar 5th Phase,6,P2,2,MOPSO,Apollo Hospital,Base A1,23.2,MET
+459,22:58,Road Accident,Silk Board Jn,5,P2,3,MOPSO,St. Johns Medical,Base A2,7.8,MET
+460,09:04,Fire Accident,Marathahalli Bridge,9,P1,3,NSGA-II,St. Johns Medical,Base B1,69.3,MISS
+461,15:54,Road Accident,Koramangala 4B,9,P1,1,NSGA-II,St. Johns Medical,Base A2,4.2,MET
+462,18:55,Road Accident,JP Nagar 5th Phase,7,P2,1,MOPSO,Apollo Hospital,Base A1,23.2,MET
+463,18:39,Road Accident,Marathahalli Bridge,9,P1,1,NSGA-II,St. Johns Medical,Base B1,77.6,MISS
+464,09:17,Earthquake/Collapse,Electronic City Ph1,10,P1,1,NSGA-II,Fortis Hospital,Base B3,47.8,MET
+465,10:46,Earthquake/Collapse,Koramangala 4B,9,P1,5,NSGA-II,St. Johns Medical,Base A2,5.0,MET
+466,21:11,Road Accident,Whitefield Main,7,P2,1,MOPSO,St. Johns Medical,Base B1,30.5,MET
+467,08:12,Road Accident,Bannerghatta Road,2,P3,3,MOPSO,Apollo Hospital,Base A1,21.6,MET
+468,17:45,Construction Injury,Bannerghatta Road,6,P2,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+469,17:10,Road Accident,Hebbal Flyover,3,P3,1,MOPSO,Victoria Hospital,Base B2,41.8,MET
+470,18:44,Road Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+471,12:59,Road Accident,Marathahalli Bridge,5,P2,3,MOPSO,St. Johns Medical,Base B1,36.1,MET
+472,10:19,Fire Accident,Koramangala 4B,9,P1,1,NSGA-II,St. Johns Medical,Base A2,5.0,MET
+473,09:42,Road Accident,Marathahalli Bridge,2,P3,1,MOPSO,St. Johns Medical,Base B1,52.7,MET
+474,08:43,Road Accident,Whitefield Main,5,P2,2,MOPSO,Fortis Hospital,Base B1,93.6,MISS
+475,13:14,Road Accident,ORR Junction 14,7,P2,3,MOPSO,St. Johns Medical,Base A2,34.0,MET
+476,09:23,Fire Accident,Marathahalli Bridge,9,P1,1,NSGA-II,St. Johns Medical,Base B1,69.3,MISS
+477,14:14,Road Accident,Bannerghatta Road,6,P2,2,MOPSO,Apollo Hospital,Base A1,11.3,MET
+478,16:31,Industrial Accident,Silk Board Jn,7,P2,1,MOPSO,St. Johns Medical,Base A2,19.7,MET
+479,08:24,Construction Injury,Koramangala 4B,10,P1,2,NSGA-II,St. Johns Medical,Base A2,6.5,MET
+480,19:59,Road Accident,Koramangala 4B,2,P3,1,MOPSO,St. Johns Medical,Base A2,7.3,MET
+481,17:41,Fire Accident,ORR Junction 14,11,P1,2,NSGA-II,St. Johns Medical,Base A2,73.2,MISS
+482,09:52,Industrial Accident,Electronic City Ph1,9,P1,2,NSGA-II,Fortis Hospital,Base B3,36.3,MET
+483,17:16,Industrial Accident,Hebbal Flyover,4,P3,1,MOPSO,Columbia Asia,Base B2,6.7,MET
+484,11:04,Electrical Accident,Marathahalli Bridge,3,P3,1,MOPSO,Manipal ORR,Base B1,22.3,MET
+485,07:11,Road Accident,Silk Board Jn,4,P3,1,MOPSO,St. Johns Medical,Base A2,5.6,MET
+486,12:38,Road Accident,Koramangala 4B,5,P2,1,MOPSO,St. Johns Medical,Base A2,3.4,MET
+487,06:27,Road Accident,Bannerghatta Road,6,P2,2,MOPSO,Fortis Hospital,Base A1,8.7,MET
+488,15:45,Construction Injury,Hebbal Flyover,3,P3,2,MOPSO,Columbia Asia,Base B2,3.9,MET
+489,14:29,Earthquake/Collapse,ORR Junction 14,9,P1,1,NSGA-II,St. Johns Medical,Base A2,34.0,MET
+490,17:15,Road Accident,Hosur Road,7,P2,3,MOPSO,Fortis Hospital,Base B3,53.9,MET
+491,19:07,Fire Accident,Electronic City Ph1,6,P2,1,MOPSO,Fortis Hospital,Base B3,53.5,MET
+492,23:57,Road Accident,Bannerghatta Road,12,P1,1,NSGA-II,Fortis Hospital,Base A1,11.9,MET
+493,09:14,Road Accident,Marathahalli Bridge,7,P2,2,MOPSO,St. Johns Medical,Base B1,69.3,MISS
+494,17:44,Industrial Accident,Silk Board Jn,4,P3,3,MOPSO,St. Johns Medical,Base A2,19.7,MET
+495,15:27,Fire Accident,Silk Board Jn,9,P1,3,NSGA-II,St. Johns Medical,Base A2,11.3,MET
+496,19:44,Fire Accident,Bannerghatta Road,6,P2,1,MOPSO,Apollo Hospital,Base A1,24.2,MET
+497,07:54,Fire Accident,Silk Board Jn,12,P1,2,NSGA-II,St. Johns Medical,Base A2,17.6,MET
+498,12:26,Road Accident,Hebbal Flyover,9,P1,1,NSGA-II,Victoria Hospital,Base B2,19.4,MET
+499,17:24,Industrial Accident,Marathahalli Bridge,12,P1,1,NSGA-II,St. Johns Medical,Base B1,77.6,MISS
+500,06:53,Construction Injury,Hosur Road,4,P3,5,MOPSO,Fortis Hospital,Base B3,15.4,MET

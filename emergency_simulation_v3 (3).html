@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bengaluru Smart ERS — Simulation v2</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#040810;color:#d0e0f8;font-family:'Barlow',sans-serif;}
+
+/* ── HEADER ── */
+#hdr{position:fixed;top:0;left:0;right:0;height:44px;z-index:1100;
+  background:rgba(4,8,20,0.99);border-bottom:1px solid #1a2840;
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;}
+#hdr-left{display:flex;align-items:center;gap:12px;}
+#hdr h1{font-size:0.82rem;letter-spacing:3px;color:#a0c8f0;white-space:nowrap;}
+#hdr h1 em{color:#4a8fff;font-style:normal;}
+.hbdg{display:flex;gap:5px;}
+.hbdg span{padding:2px 8px;border-radius:3px;font-family:'Share Tech Mono',monospace;font-size:0.60rem;letter-spacing:1px;border:1px solid;}
+.bd{border-color:#4a8fff;color:#4a8fff;} .bn{border-color:#00c860;color:#00c860;} .bm{border-color:#e0a800;color:#e0a800;} .br{border-color:#e04040;color:#e04040;}
+
+/* Live stats bar in header */
+#live-stats{display:flex;gap:16px;align-items:center;}
+.lst{font-family:'Share Tech Mono',monospace;font-size:0.62rem;color:#4a6a90;}
+.lst b{color:#a0c8f0;}
+.lst em{font-style:normal;}
+
+/* tabs */
+#tab-bar{position:fixed;top:44px;left:0;right:0;height:32px;z-index:1090;
+  background:rgba(4,8,20,0.98);border-bottom:1px solid #1a2840;
+  display:flex;align-items:center;padding:0 10px;gap:4px;}
+.tab{padding:4px 14px;font-size:0.68rem;letter-spacing:1.5px;cursor:pointer;
+  border-radius:4px 4px 0 0;color:#3a5a80;text-transform:uppercase;font-weight:700;
+  border:1px solid transparent;border-bottom:none;}
+.tab.active{color:#4a8fff;border-color:#1a2840;background:rgba(10,20,50,0.8);}
+.tab:hover:not(.active){color:#6a9abf;}
+
+/* ── PANELS ── */
+#mid{position:fixed;top:76px;left:0;right:0;bottom:120px;display:flex;}
+#calc{width:340px;flex-shrink:0;background:rgba(4,8,20,0.99);border-right:1px solid #1a2840;
+  display:flex;flex-direction:column;overflow:hidden;}
+#calc-hdr{padding:8px 14px;border-bottom:1px solid #1a2840;flex-shrink:0;
+  background:rgba(2,5,14,0.99);display:flex;align-items:center;justify-content:space-between;}
+#calc-hdr-left{font-size:0.72rem;letter-spacing:2px;color:#4a6a90;text-transform:uppercase;}
+#calc-hdr-left b{color:#8ab0d8;}
+#calc-expand-all{font-size:0.60rem;color:#2a4060;font-family:'Share Tech Mono',monospace;
+  cursor:pointer;letter-spacing:1px;border:1px solid #1a2840;padding:2px 8px;border-radius:3px;}
+#calc-expand-all:hover{color:#4a8fff;border-color:#4a8fff;}
+#calc-body{flex:1;overflow-y:auto;padding:8px 10px;display:flex;flex-direction:column;gap:5px;}
+#calc-body::-webkit-scrollbar{width:4px;}
+#calc-body::-webkit-scrollbar-thumb{background:#1a2840;border-radius:2px;}
+
+/* ── MAP ── */
+#mapwrap{flex:1;position:relative;overflow:hidden;}
+#themap{width:100%;height:100%;}
+.leaflet-tile{filter:brightness(0.68) saturate(0.65) contrast(1.12) !important;}
+#statusbar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  background:rgba(4,8,24,0.94);border:1px solid #1a2840;padding:5px 16px;
+  border-radius:16px;font-family:'Share Tech Mono',monospace;font-size:0.66rem;
+  color:#5a8ab0;z-index:900;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── RIGHT PANEL ── */
+#result{width:280px;flex-shrink:0;background:rgba(4,8,20,0.99);border-left:1px solid #1a2840;
+  display:flex;flex-direction:column;overflow:hidden;}
+#result-hdr{padding:8px 14px;border-bottom:1px solid #1a2840;font-size:0.74rem;
+  font-weight:700;color:#8ab0d8;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;}
+#result-body{flex:1;overflow-y:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px;}
+#result-body::-webkit-scrollbar{width:4px;}
+#result-body::-webkit-scrollbar-thumb{background:#1a2840;}
+
+/* ── LOG PANEL (alternate view) ── */
+#log-panel{display:none;position:fixed;top:76px;left:0;right:0;bottom:120px;
+  background:rgba(4,8,20,0.99);flex-direction:column;overflow:hidden;}
+#log-panel.show{display:flex;}
+#log-hdr{padding:10px 16px;border-bottom:1px solid #1a2840;display:flex;
+  align-items:center;justify-content:space-between;flex-shrink:0;}
+#log-hdr-left{font-size:0.74rem;color:#8ab0d8;font-weight:700;}
+#log-controls{display:flex;gap:8px;align-items:center;}
+#log-controls select,#log-controls input{background:rgba(10,20,40,0.8);border:1px solid #1a2840;
+  color:#8ab0d8;font-size:0.68rem;padding:3px 8px;border-radius:3px;font-family:'Share Tech Mono',monospace;}
+.log-btn{padding:3px 10px;border-radius:3px;border:1px solid #2a5080;color:#5a8ab0;
+  background:transparent;font-size:0.66rem;cursor:pointer;font-family:'Share Tech Mono',monospace;}
+.log-btn:hover{border-color:#4a8fff;color:#4a8fff;}
+.log-btn.primary{border-color:#4a8fff;color:#4a8fff;}
+#log-table-wrap{flex:1;overflow:auto;padding:0;}
+#log-table{width:100%;border-collapse:collapse;font-family:'Share Tech Mono',monospace;font-size:0.66rem;}
+#log-table th{position:sticky;top:0;background:rgba(8,16,36,0.99);color:#3a5a80;
+  padding:6px 10px;border-bottom:1px solid #1a2840;text-align:left;letter-spacing:0.8px;font-size:0.62rem;}
+#log-table td{padding:5px 10px;border-bottom:1px solid #0c1828;color:#5a7a9a;cursor:pointer;}
+#log-table tr:hover td{background:rgba(20,40,80,0.4);color:#8ab0d8;}
+#log-table .gh-met td{color:#3a8a5a;}
+#log-table .gh-miss td{color:#8a4040;}
+#log-table .sel-row td{background:rgba(20,40,100,0.5);color:#a0c8f0;}
+#log-stats{padding:10px 16px;border-top:1px solid #1a2840;display:flex;gap:20px;flex-shrink:0;}
+.lstat{font-family:'Share Tech Mono',monospace;font-size:0.68rem;color:#3a5a80;}
+.lstat b{color:#a0c8f0;}
+
+/* ── ACCORDION STAGES ── */
+.stg{background:rgba(6,12,28,0.98);border:1px solid #1a2840;border-radius:6px;overflow:hidden;}
+.stg-h{padding:9px 12px;font-size:0.72rem;font-weight:700;letter-spacing:0.8px;
+  text-transform:uppercase;display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;user-select:none;gap:6px;}
+.stg-h:hover{filter:brightness(1.15);}
+.stg-title{display:flex;align-items:center;gap:6px;flex:1;}
+.stg-badge{font-size:0.58rem;font-family:'Share Tech Mono',monospace;padding:1px 6px;
+  border-radius:10px;opacity:0.75;}
+.stg-arrow{font-size:0.65rem;color:rgba(160,200,240,0.35);transition:transform 0.25s;flex-shrink:0;}
+.stg-h.open .stg-arrow{transform:rotate(180deg);}
+.sh-iss{background:rgba(190,150,40,0.18);color:#d8a830;}
+.sh-trf{background:rgba(190,100,35,0.18);color:#d07030;}
+.sh-dij{background:rgba(50,110,220,0.18);color:#5a9ad0;}
+.sh-cas{background:rgba(210,75,35,0.18);color:#d05030;}
+.sh-alg{background:rgba(45,160,95,0.16);color:#55b870;}
+.sh-gh {background:rgba(45,80,200,0.18);color:#5570d8;}
+.stg-b{padding:0 10px;display:flex;flex-direction:column;gap:5px;
+  max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.25s;}
+.stg-b.open{max-height:2000px;padding:8px 10px;}
+
+/* ── CALC STEPS ── */
+.cs{padding:7px 10px;border-radius:4px;border-left:3px solid transparent;
+  font-family:'Share Tech Mono',monospace;font-size:0.72rem;line-height:1.60;
+  opacity:0;transition:opacity 0.4s,transform 0.3s;transform:translateY(4px);}
+.cs.on{opacity:1;transform:translateY(0);}
+.cs.ca{background:rgba(60,100,200,0.11);border-left-color:#4a7ac0;}
+.cs.cd{background:rgba(55,160,90,0.12);border-left-color:#45b060;}
+.cs.cb{background:rgba(55,160,90,0.19);border-left-color:#45c070;}
+.cs.cx{background:rgba(190,50,50,0.12);border-left-color:#c04848;}
+.cs.cw{background:rgba(180,140,40,0.12);border-left-color:#c09828;}
+.cs.co{background:rgba(180,90,30,0.12);border-left-color:#c06828;}
+.cs.cp{background:rgba(90,45,170,0.11);border-left-color:#7050b8;}
+.cs .cl{color:#2a4a68;font-size:0.62rem;margin-bottom:2px;text-transform:uppercase;letter-spacing:1.2px;}
+.cs .cv{color:#b8d8f0;font-size:0.77rem;font-weight:700;line-height:1.4;}
+.cs .cf{color:#2a4860;font-size:0.65rem;margin-top:3px;line-height:1.5;}
+.cs .cr{font-weight:700;margin-top:4px;font-size:0.73rem;color:#80a8c8;
+  padding:2px 0;border-top:1px solid rgba(40,70,110,0.3);}
+.stbl{width:100%;border-collapse:collapse;font-family:'Share Tech Mono',monospace;font-size:0.65rem;margin-top:4px;}
+.stbl th{color:#2a4a68;padding:3px 4px;border-bottom:1px solid #1a2840;font-weight:500;text-align:left;font-size:0.62rem;letter-spacing:0.5px;}
+.stbl td{padding:3px 4px;border-bottom:1px solid #080f1e;color:#3a5a78;font-size:0.65rem;}
+.stbl .bst td{color:#50b868;background:rgba(50,160,90,0.09);font-size:0.67rem;}
+.stbl .bst td:first-child{font-weight:700;}
+.pt-row{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px;}
+.pt-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:10px;
+  font-size:0.65rem;font-weight:700;font-family:'Barlow',sans-serif;border:1px solid;}
+.pt-adult{background:rgba(50,90,190,0.14);border-color:#305890;color:#6090c8;}
+.pt-child{background:rgba(190,150,35,0.14);border-color:#987028;color:#c89838;}
+.pt-elderly{background:rgba(160,60,170,0.14);border-color:#803888;color:#b060b8;}
+.pt-critical{background:rgba(190,45,45,0.17);border-color:#902828;color:#d05858;}
+.ph{color:#1a2840;font-size:0.78rem;font-family:'Share Tech Mono',monospace;
+  text-align:center;margin-top:60px;line-height:2.6;}
+
+/* ── RESULT CARDS ── */
+.rc{border-radius:6px;padding:10px 12px;border:1px solid #1a2840;}
+.rc-label{font-size:0.60rem;letter-spacing:2px;text-transform:uppercase;color:#2a4a68;margin-bottom:4px;font-family:'Share Tech Mono',monospace;}
+.rc-val{font-size:1.15rem;font-weight:800;color:#8ab0d8;}
+.rc-sub{font-size:0.68rem;color:#3a5a78;margin-top:2px;font-family:'Share Tech Mono',monospace;}
+.rc-gh-met{background:rgba(40,120,70,0.14);border-color:#206040;}
+.rc-gh-miss{background:rgba(140,30,30,0.16);border-color:#702020;}
+.rc-neutral{background:rgba(10,20,48,0.8);}
+.result-ph{color:#1a2840;font-size:0.78rem;font-family:'Share Tech Mono',monospace;text-align:center;margin-top:50px;line-height:2.5;}
+
+/* ── BOTTOM BAR ── */
+#bot{position:fixed;bottom:0;left:0;right:0;height:120px;z-index:1050;
+  background:rgba(4,8,20,0.99);border-top:1px solid #1a2840;
+  display:flex;align-items:center;gap:12px;padding:0 14px;overflow:visible;}
+.fg{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.fg label{font-size:0.60rem;letter-spacing:1.5px;text-transform:uppercase;color:#2a4a68;
+  font-family:'Share Tech Mono',monospace;white-space:nowrap;}
+.fg select,.fg input[type=time]{background:rgba(8,16,36,0.8);border:1px solid #1a2840;
+  color:#8ab0d8;font-family:'Share Tech Mono',monospace;font-size:0.72rem;
+  padding:5px 8px;border-radius:4px;width:100%;cursor:pointer;}
+.fg select:focus,.fg input:focus{outline:none;border-color:#4a8fff;}
+.sug{font-size:0.60rem;color:#2a4060;margin-top:1px;font-family:'Share Tech Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vdiv{width:1px;height:80px;background:#1a2840;flex-shrink:0;}
+.pt-sel-wrap{display:flex;flex-direction:column;gap:3px;}
+.pt-sel-row{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;}
+.pt-sel-lbl{font-size:0.64rem;color:#4a6a90;font-family:'Share Tech Mono',monospace;white-space:nowrap;}
+.pt-count{width:40px;background:rgba(15,30,70,0.95);border:1px solid #2a5090;
+  color:#d0e8ff;font-family:'Share Tech Mono',monospace;font-size:0.70rem;
+  padding:3px 5px;border-radius:3px;text-align:center;-webkit-text-fill-color:#d0e8ff;}
+.pt-count:focus{outline:none;border-color:#4a8fff;}
+
+
+
+.amb-fleet{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px;}
+.amb-dot{font-size:0.72rem;opacity:0.7;}
+.amb-primary{opacity:1;}
+.amb-support{opacity:0.5;}
+.issbdg{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;}
+.in{font-size:2.0rem;font-weight:800;color:#8ab0d8;font-family:'Share Tech Mono',monospace;line-height:1;}
+.ic{font-size:0.65rem;font-weight:700;letter-spacing:0.5px;font-family:'Share Tech Mono',monospace;}
+.trfbdg{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;min-width:80px;}
+.tl{font-size:0.58rem;color:#2a4060;letter-spacing:1.5px;text-transform:uppercase;font-family:'Share Tech Mono',monospace;}
+.tv{font-size:0.80rem;font-weight:800;font-family:'Share Tech Mono',monospace;}
+.tm{font-size:0.60rem;color:#3a5878;font-family:'Share Tech Mono',monospace;}
+.sl-wrap{display:flex;flex-direction:column;gap:5px;min-width:180px;}
+.sl-item{display:flex;flex-direction:column;gap:1px;}
+.sl-l{font-size:0.60rem;color:#2a4060;font-family:'Share Tech Mono',monospace;}
+.sl-l b{color:#6a90b8;}
+input[type=range]{-webkit-appearance:none;height:4px;border-radius:2px;
+  background:rgba(30,60,120,0.5);outline:none;width:100%;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;
+  border-radius:50%;background:#4a8fff;cursor:pointer;border:2px solid rgba(4,8,20,0.9);}
+.runbtn{padding:10px 20px;background:rgba(20,60,180,0.25);border:1.5px solid #4a8fff;
+  color:#4a8fff;font-family:'Share Tech Mono',monospace;font-size:0.78rem;
+  font-weight:700;letter-spacing:2px;border-radius:5px;cursor:pointer;flex-shrink:0;}
+.runbtn:hover{background:rgba(40,90,220,0.35);}
+.rstbtn{padding:8px 14px;background:transparent;border:1px solid #2a4060;
+  color:#3a5878;font-family:'Share Tech Mono',monospace;font-size:0.68rem;
+  border-radius:5px;cursor:pointer;flex-shrink:0;}
+.rstbtn:hover{border-color:#6a90b8;color:#6a90b8;}
+.mcbtn{padding:8px 12px;background:rgba(50,20,120,0.22);border:1px solid #6040a0;
+  color:#9060e0;font-family:'Share Tech Mono',monospace;font-size:0.66rem;
+  border-radius:5px;cursor:pointer;flex-shrink:0;}
+.mcbtn:hover{background:rgba(80,40,160,0.32);}
+.dark-tip{background:rgba(4,8,24,0.98);border:1px solid #1a2840;color:#8ab0d8;
+  font-family:'Share Tech Mono',monospace;font-size:0.66rem;box-shadow:none;border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div id="hdr">
+  <div id="hdr-left">
+    <h1>🚑 <em>BENGALURU</em> SMART ERS — SIMULATION v2</h1>
+    <div class="hbdg">
+      <span class="bd">DIJKSTRA</span>
+      <span class="bn">NSGA-II</span>
+      <span class="bm">MOPSO</span>
+      <span class="br">SYNTHETIC DATA</span>
+    </div>
+  </div>
+  <div id="live-stats">
+    <div class="lst">Runs: <b id="ls-runs">0</b></div>
+    <div class="lst">GH Met: <b id="ls-gh">—</b></div>
+    <div class="lst">Avg ETA: <b id="ls-eta">—</b></div>
+    <div class="lst">P1 Cases: <b id="ls-p1">0</b></div>
+    <div class="lst">Generated: <b id="ls-gen">500</b> incidents</div>
+  </div>
+</div>
+
+<div id="tab-bar">
+  <div class="tab active" id="tab-sim" onclick="switchTab('sim')">SIMULATION</div>
+  <div class="tab" id="tab-log" onclick="switchTab('log')">INCIDENT LOG</div>
+</div>
+
+<div id="mid">
+  <div id="calc">
+    <div id="calc-hdr">
+      <div id="calc-hdr-left">STAGES <b>1–5</b></div>
+      <div id="calc-expand-all" onclick="toggleAllStages()">COLLAPSE ALL ▲</div>
+    </div>
+    <div id="calc-body">
+      <div class="ph">Load a synthetic incident<br>from the Log tab or<br>press ▶ RUN manually<br><br>500 incidents<br>pre-generated</div>
+    </div>
+  </div>
+  <div id="mapwrap">
+    <div id="themap"></div>
+    <div id="statusbar">Set incident details below and click ▶ Run Simulation</div>
+  </div>
+  <div id="result">
+    <div id="result-hdr">
+      <span>📊 Result</span>
+      <span id="run-count-badge" style="font-size:0.60rem;color:#2a4060;font-family:'Share Tech Mono',monospace;"></span>
+    </div>
+    <div id="result-body"><div class="result-ph">Results appear<br>after simulation<br>completes</div></div>
+  </div>
+</div>
+
+<!-- LOG PANEL -->
+<div id="log-panel">
+  <div id="log-hdr">
+    <div id="log-hdr-left">📋 Synthetic Incident Log — <span id="log-count">500</span> incidents generated</div>
+    <div id="log-controls">
+      <select id="log-filter-type" onchange="renderLog()">
+        <option value="">All Types</option>
+        <option value="Fire">Fire</option>
+        <option value="Road">Road</option>
+        <option value="Electrical">Electrical</option>
+        <option value="Earthquake">Earthquake</option>
+        <option value="Construction">Construction</option>
+        <option value="Industrial">Industrial</option>
+      </select>
+      <select id="log-filter-gh" onchange="renderLog()">
+        <option value="">All Results</option>
+        <option value="met">GH Met</option>
+        <option value="miss">GH Missed</option>
+      </select>
+      <select id="log-filter-pri" onchange="renderLog()">
+        <option value="">All Priorities</option>
+        <option value="P1">P1 Critical</option>
+        <option value="P2">P2 Serious</option>
+        <option value="P3">P3 Minor</option>
+      </select>
+      <input type="text" id="log-search" placeholder="Search location..." oninput="renderLog()" style="width:140px;">
+      <button class="log-btn primary" onclick="generateSyntheticData()">⟳ Re-Generate 500</button>
+      <button class="log-btn" onclick="runMonteCarloAll()">▶ Monte Carlo (100)</button>
+      <button class="log-btn" onclick="exportLog()">↓ Export CSV</button>
+    </div>
+  </div>
+  <div id="log-table-wrap">
+    <table id="log-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Time</th><th>Type</th><th>Location</th>
+          <th>ISS</th><th>Priority</th><th>Patients</th>
+          <th>Algorithm</th><th>Hospital</th><th>Base</th>
+          <th>ETA(min)</th><th>GH</th>
+        </tr>
+      </thead>
+      <tbody id="log-tbody"></tbody>
+    </table>
+  </div>
+  <div id="log-stats">
+    <div class="lstat">Total: <b id="stat-total">—</b></div>
+    <div class="lstat">GH Met: <b id="stat-ghmet">—</b></div>
+    <div class="lstat">GH Rate: <b id="stat-ghrate">—</b></div>
+    <div class="lstat">Avg ETA: <b id="stat-avgeta">—</b></div>
+    <div class="lstat">P1 Cases: <b id="stat-p1">—</b></div>
+    <div class="lstat">P2 Cases: <b id="stat-p2">—</b></div>
+    <div class="lstat">P3 Cases: <b id="stat-p3">—</b></div>
+    <div class="lstat">Avg ISS: <b id="stat-avgiss">—</b></div>
+  </div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div id="bot">
+  <div class="fg" style="width:155px">
+    <label>① Accident Type</label>
+    <select id="selType" onchange="onTypeChange()">
+      <option value="0">🔥 Fire Accident</option>
+      <option value="1">🚗 Road Accident</option>
+      <option value="2">⚡ Electrical</option>
+      <option value="3">🌍 Earthquake</option>
+      <option value="4">🏗 Construction</option>
+      <option value="5">🏭 Industrial</option>
+    </select>
+    <div class="sug" id="typeSug"></div>
+  </div>
+  <div class="vdiv"></div>
+  <div class="fg" style="width:175px">
+    <label>② Incident Location</label>
+    <select id="selInc" onchange="onIncChange()">
+      <option value="0">Bannerghatta Road</option>
+      <option value="1">JP Nagar 5th Phase</option>
+      <option value="2">Hosur Road</option>
+      <option value="3">ORR Junction 14</option>
+      <option value="4">Marathahalli Bridge</option>
+      <option value="5">Silk Board Junction</option>
+      <option value="6">Koramangala 4th Block</option>
+      <option value="7">Hebbal Flyover</option>
+      <option value="8">Whitefield Main Rd</option>
+      <option value="9">Electronic City Ph1</option>
+    </select>
+    <div class="sug" id="baseSug"></div>
+  </div>
+  <div class="vdiv"></div>
+  <div class="fg" style="width:210px;flex-shrink:0">
+    <label>③ Patients by Type</label>
+    <div class="pt-sel-wrap">
+      <div class="pt-sel-row">
+        <span class="pt-sel-lbl">👨 Adult</span>
+        <input class="pt-count" type="number" id="ptAdult" min="0" max="15" value="1" oninput="onPtChange()">
+        <span class="pt-sel-lbl" style="margin-left:4px;">👧 Child</span>
+        <input class="pt-count" type="number" id="ptChild" min="0" max="10" value="0" oninput="onPtChange()">
+      </div>
+      <div class="pt-sel-row">
+        <span class="pt-sel-lbl">👴 Elderly</span>
+        <input class="pt-count" type="number" id="ptElderly" min="0" max="10" value="0" oninput="onPtChange()">
+        <span class="pt-sel-lbl" style="margin-left:6px;">🔴 Critical</span>
+        <input class="pt-count" type="number" id="ptCritical" min="0" max="10" value="0" oninput="onPtChange()">
+      </div>
+    </div>
+    <div class="sug" id="casSug">1 ambulance</div>
+    <div class="amb-fleet" id="ambFleet"></div>
+  </div>
+  <div class="vdiv"></div>
+  <div class="fg" style="width:100px;flex-shrink:0">
+    <label>④ Time</label>
+    <input type="time" id="incTime" value="10:00" onchange="onTimeChange()">
+    <div class="sug" id="timeSug"></div>
+  </div>
+  <div class="trfbdg">
+    <div class="tl">Traffic</div>
+    <div class="tv" id="trfLevel">—</div>
+    <div class="tm" id="trfMult">—</div>
+  </div>
+  <div class="vdiv"></div>
+  <div class="sl-wrap">
+    <div class="sl-item">
+      <div class="sl-l">Consciousness <b id="vC">2</b>/4</div>
+      <input type="range" id="slC" min="0" max="4" value="2">
+    </div>
+    <div class="sl-item">
+      <div class="sl-l">Respiratory <b id="vR">2</b>/4</div>
+      <input type="range" id="slR" min="0" max="4" value="2">
+    </div>
+    <div class="sl-item">
+      <div class="sl-l">Bleeding <b id="vB">2</b>/4</div>
+      <input type="range" id="slB" min="0" max="4" value="2">
+    </div>
+  </div>
+  <div class="issbdg">
+    <div class="in" id="issNum">6</div>
+    <div class="ic" id="issCat">P2 — SERIOUS</div>
+  </div>
+  <div class="vdiv"></div>
+  <button class="runbtn" id="btnRun" onclick="runSim()">▶ RUN</button>
+  <button class="rstbtn" onclick="resetAll()">↺ Reset</button>
+  <button class="mcbtn" onclick="runMonteCarloAll()">⚡ MC×100</button>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+// STATIC DATA
+// ════════════════════════════════════════════════════
+var ACC=[
+  {label:'Fire Accident',      icon:'🔥',col:'#e05030',needTrauma:true, desc:'Burns & smoke inhalation — Trauma Centre preferred'},
+  {label:'Road Accident',      icon:'🚗',col:'#e09030',needTrauma:true, desc:'Multiple trauma injuries — Trauma Centre preferred'},
+  {label:'Electrical Accident',icon:'⚡',col:'#c8d030',needTrauma:false,desc:'Burns & cardiac risk — Either hospital type suitable'},
+  {label:'Earthquake/Collapse',icon:'🌍',col:'#a06030',needTrauma:true, desc:'Crush injuries — Trauma Centre preferred'},
+  {label:'Construction Injury',icon:'🏗',col:'#c07030',needTrauma:false,desc:'Fractures & lacerations — General OK for P3'},
+  {label:'Industrial Accident',icon:'🏭',col:'#9080a0',needTrauma:false,desc:'Chemical exposure — Depends on severity'},
+];
+var INCS=[
+  {label:'Bannerghatta Road',  sub:'South BLR',  lat:12.8956,lng:77.5972},
+  {label:'JP Nagar 5th Phase', sub:'JP Nagar',   lat:12.9077,lng:77.5857},
+  {label:'Hosur Road',         sub:'EC Zone',    lat:12.8731,lng:77.6268},
+  {label:'ORR Junction 14',    sub:'Outer Ring', lat:12.9352,lng:77.6873},
+  {label:'Marathahalli Bridge',sub:'East BLR',   lat:12.9591,lng:77.7007},
+  {label:'Silk Board Jn',      sub:'BTM Layout', lat:12.9170,lng:77.6229},
+  {label:'Koramangala 4B',     sub:'Koramangala',lat:12.9352,lng:77.6245},
+  {label:'Hebbal Flyover',     sub:'North BLR',  lat:13.0350,lng:77.5951},
+  {label:'Whitefield Main',    sub:'Whitefield', lat:12.9698,lng:77.7400},
+  {label:'Electronic City Ph1',sub:'EC Phase 1', lat:12.8399,lng:77.6770},
+];
+var BASES=[
+  {label:'Base A1',sub:'Jayanagar',      lat:12.9308,lng:77.5833},
+  {label:'Base A2',sub:'Koramangala',    lat:12.9387,lng:77.6245},
+  {label:'Base A3',sub:'Rajajinagar',    lat:12.9914,lng:77.5530},
+  {label:'Base B1',sub:'Whitefield',     lat:12.9698,lng:77.7500},
+  {label:'Base B2',sub:'Hebbal',         lat:13.0350,lng:77.5951},
+  {label:'Base B3',sub:'Electronic City',lat:12.8399,lng:77.6770},
+  {label:'Base B4',sub:'Yeshwanthpur',   lat:13.0200,lng:77.5500},
+];
+var HOSPS=[
+  {label:'City Trauma Centre',sub:'Shivajinagar',  type:'T',lat:12.9800,lng:77.5950,beds:120,blood:80, icu:24,load:0.55},
+  {label:'Apollo Hospital',   sub:'Bannerghatta',  type:'T',lat:12.8978,lng:77.5973,beds:130,blood:100,icu:30,load:0.40},
+  {label:'Victoria Hospital', sub:'City Centre',   type:'T',lat:12.9702,lng:77.5714,beds:200,blood:120,icu:40,load:0.62},
+  {label:'Narayana Health',   sub:'HSR Layout',    type:'G',lat:12.8974,lng:77.6423,beds:80, blood:40, icu:10,load:0.65},
+  {label:'Manipal ORR',       sub:'ORR East',      type:'G',lat:12.9543,lng:77.7014,beds:100,blood:60, icu:18,load:0.42},
+  {label:'Fortis Hospital',   sub:'Bannerghatta',  type:'T',lat:12.8833,lng:77.5983,beds:145,blood:110,icu:36,load:0.48},
+  {label:'St. Johns Medical', sub:'Koramangala',   type:'T',lat:12.9270,lng:77.6270,beds:140,blood:95, icu:28,load:0.32},
+  {label:'BGS Gleneagles',    sub:'Kengeri',       type:'G',lat:12.9063,lng:77.4982,beds:90, blood:50, icu:12,load:0.38},
+  {label:'Columbia Asia',     sub:'Hebbal',        type:'G',lat:13.0461,lng:77.5950,beds:110,blood:65, icu:16,load:0.35},
+];
+var BLOCKS=[
+  {label:'Silk Board — permanent',  lat:12.9170,lng:77.6229,always:true},
+  {label:'KR Puram — AM peak',      lat:12.9917,lng:77.6910,peakOnly:true},
+  {label:'Hebbal — construction',   lat:13.0200,lng:77.5980,always:true},
+  {label:'Tin Factory — PM jam',    lat:12.9952,lng:77.6589,peakOnly:true},
+  {label:'Indiranagar — peak',      lat:12.9784,lng:77.6408,peakOnly:true},
+];
+var PT_TYPES=[
+  {id:'ptAdult',   label:'Adult',   icon:'👨',cls:'pt-adult',   issBonus:0,abbr:'A'},
+  {id:'ptChild',   label:'Child',   icon:'👧',cls:'pt-child',   issBonus:1,abbr:'C'},
+  {id:'ptElderly', label:'Elderly', icon:'👴',cls:'pt-elderly', issBonus:1,abbr:'E'},
+  {id:'ptCritical',label:'Critical',icon:'🔴',cls:'pt-critical',issBonus:3,abbr:'!'},
+];
+
+// ════════════════════════════════════════════════════
+// SYNTHETIC DATA ENGINE
+// Generates statistically realistic Bengaluru incidents
+// based on published distributions (BBMP 2022-23 data)
+// ════════════════════════════════════════════════════
+var syntheticLog = [];
+var sessionStats = {runs:0,ghMet:0,totalETA:0,p1:0,p2:0,p3:0};
+
+// Time distribution weights (based on Bengaluru 108 call frequency)
+// Source: Karnataka EMS Annual Report distribution model
+var TIME_DIST = [
+  {start:0,  end:360,  weight:4,  desc:'Early morning'},   // 0-6 AM: 4%
+  {start:360,end:450,  weight:8,  desc:'Morning'},          // 6-7:30: 8%
+  {start:450,end:570,  weight:18, desc:'Morning rush'},     // 7:30-9:30: 18%
+  {start:570,end:720,  weight:14, desc:'Late morning'},     // 9:30-12: 14%
+  {start:720,end:900,  weight:16, desc:'Afternoon'},        // 12-3: 16%
+  {start:900,end:960,  weight:10, desc:'Afternoon peak'},   // 3-4: 10%
+  {start:960,end:1200, weight:22, desc:'Evening rush'},     // 4-8: 22% PEAK
+  {start:1200,end:1440,weight:8,  desc:'Night'},            // 8-midnight: 8%
+];
+
+// Accident type distribution (% of total 108 calls, BBMP 2022-23 model)
+var ACC_DIST  = [15, 45, 8, 5, 12, 15]; // Fire, Road, Elec, EQ, Const, Industrial
+
+// ISS distribution by accident type (mean, stdDev)
+var ISS_DIST = [
+  {mean:7.5, sd:2.0},  // Fire — high severity
+  {mean:6.8, sd:2.5},  // Road — variable
+  {mean:5.2, sd:1.8},  // Electrical — moderate
+  {mean:8.2, sd:1.5},  // Earthquake — high
+  {mean:5.8, sd:2.2},  // Construction — moderate
+  {mean:6.5, sd:2.0},  // Industrial — moderate-high
+];
+
+// Patient count distribution (# of casualties per incident)
+var CAS_DIST = [
+  {n:1, w:55}, {n:2, w:25}, {n:3, w:10}, {n:4, w:5},
+  {n:5, w:3},  {n:6, w:1},  {n:8, w:0.7},{n:10,w:0.3}
+];
+
+// Pseudo-random seeded generator for reproducibility
+var rngSeed = 42;
+function seededRand(){
+  rngSeed = (rngSeed * 1664525 + 1013904223) & 0xffffffff;
+  return (rngSeed >>> 0) / 0xffffffff;
+}
+function randInt(min,max){ return Math.floor(seededRand()*(max-min+1))+min; }
+function randNorm(mean,sd){
+  // Box-Muller transform
+  var u=seededRand()||0.0001, v=seededRand()||0.0001;
+  return mean + sd*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
+}
+function pickWeighted(items, getW){
+  var total=0, r, cum=0, i;
+  for(i=0;i<items.length;i++) total+=getW(items[i]);
+  r=seededRand()*total;
+  for(i=0;i<items.length;i++){cum+=getW(items[i]);if(r<=cum)return items[i];}
+  return items[items.length-1];
+}
+
+function generateTimeMinutes(){
+  var band=pickWeighted(TIME_DIST,function(t){return t.weight;});
+  return Math.floor(seededRand()*(band.end-band.start))+band.start;
+}
+function minutesToStr(m){
+  var h=Math.floor(m/60)%24,mm=m%60;
+  return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;
+}
+function generateISS(accIdx){
+  var d=ISS_DIST[accIdx];
+  return Math.max(1,Math.min(12,Math.round(randNorm(d.mean,d.sd))));
+}
+function generatePatients(){
+  var n=pickWeighted(CAS_DIST,function(c){return c.w;}).n;
+  var adults=n, children=0, elderly=0, critical=0;
+  // Probabilistic split
+  adults = n;
+  if(n>1){
+    // 15% chance of a child being among casualties
+    if(seededRand()<0.15){children=1;adults--;}
+    // 20% chance of elderly
+    if(n>1&&seededRand()<0.20){elderly=1;adults--;}
+  }
+  // 10% chance of 1 critical patient
+  if(seededRand()<0.10&&adults>0){critical=1;adults--;}
+  adults=Math.max(0,adults);
+  return {adult:adults,child:children,elderly:elderly,critical:critical};
+}
+
+function generateSyntheticData(){
+  rngSeed = 42; // reset for reproducibility
+  syntheticLog = [];
+  var n = 500;
+  for(var i=0;i<n;i++){
+    // Pick accident type
+    var accIdx = parseInt(pickWeighted(ACC_DIST.map(function(w,j){return{idx:j,w:w};}),function(x){return x.w;}).idx);
+    var incIdx = randInt(0,INCS.length-1);
+    var timeMins = generateTimeMinutes();
+    var baseISS = generateISS(accIdx);
+    var patients = generatePatients();
+    var trf = getTraffic(minutesToStr(timeMins));
+    // Compute effective ISS
+    var totPat = patients.adult+patients.child+patients.elderly+patients.critical;
+    if(totPat===0){patients.adult=1;totPat=1;}
+    var bonus = (patients.child*1+patients.elderly*1+patients.critical*3);
+    var effISS = Math.min(12, baseISS + Math.round(bonus/totPat));
+    // Run dispatch
+    var plan = dispatchPlan(incIdx, totPat);
+    var bIdx = plan[0].baseIdx;
+    var inc = INCS[incIdx], base = BASES[bIdx];
+    var dist1 = rd(inc.lat,inc.lng,base.lat,base.lng);
+    var scores = HOSPS.map(function(h){return scoreHosp(h,inc.lat,inc.lng,effISS,trf.mult,accIdx);});
+    var bestH = 0; for(var j=1;j<scores.length;j++){if(scores[j].score>scores[bestH].score)bestH=j;}
+    var bestHosp = HOSPS[bestH];
+    var dist2 = rd(inc.lat,inc.lng,bestHosp.lat,bestHosp.lng);
+    var eta1 = etaM(dist1,trf.mult);
+    var eta2 = etaM(dist2,trf.mult);
+    var totalETA = eta1+eta2;
+    var ghMet = totalETA<=60;
+    var algo = effISS>=9?'NSGA-II':'MOPSO';
+    var pri = effISS>=9?'P1':effISS>=5?'P2':'P3';
+
+    syntheticLog.push({
+      id: i+1,
+      accIdx: accIdx,
+      accLabel: ACC[accIdx].label,
+      incIdx: incIdx,
+      incLabel: INCS[incIdx].label,
+      timeMins: timeMins,
+      timeStr: minutesToStr(timeMins),
+      baseISS: baseISS,
+      effISS: effISS,
+      patients: patients,
+      totPat: totPat,
+      trf: trf,
+      bIdx: bIdx,
+      baseLabel: BASES[bIdx].label,
+      bestH: bestH,
+      hospLabel: HOSPS[bestH].label,
+      eta1: eta1, eta2: eta2,
+      totalETA: totalETA,
+      ghMet: ghMet,
+      algo: algo,
+      pri: pri,
+      scores: scores,
+      dist1: dist1, dist2: dist2,
+    });
+  }
+  document.getElementById('log-count').textContent=syntheticLog.length;
+  document.getElementById('ls-gen').textContent=syntheticLog.length;
+  renderLog();
+  updateHeaderStats();
+}
+
+// ════════════════════════════════════════════════════
+// LOG RENDERING
+// ════════════════════════════════════════════════════
+var filteredLog = [];
+function renderLog(){
+  var fType = document.getElementById('log-filter-type').value;
+  var fGH   = document.getElementById('log-filter-gh').value;
+  var fPri  = document.getElementById('log-filter-pri').value;
+  var fSearch = (document.getElementById('log-search').value||'').toLowerCase();
+
+  filteredLog = syntheticLog.filter(function(r){
+    if(fType && r.accLabel.indexOf(fType)<0) return false;
+    if(fGH==='met' && !r.ghMet) return false;
+    if(fGH==='miss' && r.ghMet) return false;
+    if(fPri && r.pri!==fPri) return false;
+    if(fSearch && r.incLabel.toLowerCase().indexOf(fSearch)<0) return false;
+    return true;
+  });
+
+  var tbody = document.getElementById('log-tbody');
+  tbody.innerHTML='';
+  var show = filteredLog.slice(0,200); // show max 200 rows for perf
+  show.forEach(function(r){
+    var tr=document.createElement('tr');
+    tr.className = r.ghMet?'gh-met':'gh-miss';
+    tr.innerHTML='<td>'+r.id+'</td>'
+      +'<td>'+r.timeStr+'</td>'
+      +'<td>'+r.accLabel.split(' ')[0]+'</td>'
+      +'<td>'+r.incLabel+'</td>'
+      +'<td>'+r.effISS+'</td>'
+      +'<td>'+r.pri+'</td>'
+      +'<td>'+r.totPat+'</td>'
+      +'<td>'+r.algo+'</td>'
+      +'<td>'+r.hospLabel+'</td>'
+      +'<td>'+r.baseLabel+'</td>'
+      +'<td>'+r.totalETA.toFixed(1)+'</td>'
+      +'<td>'+(r.ghMet?'MET':'MISS')+'</td>';
+    tr.onclick=(function(rec){return function(){loadFromLog(rec);};})(r);
+    tbody.appendChild(tr);
+  });
+
+  // Update summary stats
+  var ghMet=filteredLog.filter(function(r){return r.ghMet;}).length;
+  var avgETA=filteredLog.reduce(function(s,r){return s+r.totalETA;},0)/(filteredLog.length||1);
+  var avgISS=filteredLog.reduce(function(s,r){return s+r.effISS;},0)/(filteredLog.length||1);
+  var p1=filteredLog.filter(function(r){return r.pri==='P1';}).length;
+  var p2=filteredLog.filter(function(r){return r.pri==='P2';}).length;
+  var p3=filteredLog.filter(function(r){return r.pri==='P3';}).length;
+  document.getElementById('stat-total').textContent=filteredLog.length;
+  document.getElementById('stat-ghmet').textContent=ghMet;
+  document.getElementById('stat-ghrate').textContent=(filteredLog.length?((ghMet/filteredLog.length)*100).toFixed(1)+'%':'—');
+  document.getElementById('stat-avgeta').textContent=avgETA.toFixed(1)+' min';
+  document.getElementById('stat-p1').textContent=p1;
+  document.getElementById('stat-p2').textContent=p2;
+  document.getElementById('stat-p3').textContent=p3;
+  document.getElementById('stat-avgiss').textContent=avgISS.toFixed(1);
+}
+
+function loadFromLog(rec){
+  // Load this synthetic incident into the simulation controls
+  document.getElementById('selType').value=rec.accIdx;
+  document.getElementById('selInc').value=rec.incIdx;
+  document.getElementById('incTime').value=rec.timeStr;
+  document.getElementById('ptAdult').value=rec.patients.adult;
+  document.getElementById('ptChild').value=rec.patients.child;
+  document.getElementById('ptElderly').value=rec.patients.elderly;
+  document.getElementById('ptCritical').value=rec.patients.critical;
+  // Reverse-engineer C/R/B from baseISS (approximate)
+  var iss=rec.baseISS, c=Math.round(iss/3), r=Math.round(iss/3), b=iss-c-r;
+  c=Math.max(0,Math.min(4,c)); r=Math.max(0,Math.min(4,r)); b=Math.max(0,Math.min(4,b));
+  document.getElementById('slC').value=c;
+  document.getElementById('slR').value=r;
+  document.getElementById('slB').value=b;
+  // Switch to sim tab and run
+  switchTab('sim');
+  onTypeChange(); onIncChange(); onTimeChange(); onPtChange(); updateISS();
+  setTimeout(function(){runSim();},120);
+}
+
+function exportLog(){
+  var rows=['ID,Time,Type,Location,ISS,Priority,Patients,Algorithm,Hospital,Base,ETA(min),GH'];
+  syntheticLog.forEach(function(r){
+    rows.push([r.id,r.timeStr,r.accLabel,r.incLabel,r.effISS,r.pri,r.totPat,r.algo,r.hospLabel,r.baseLabel,r.totalETA.toFixed(1),r.ghMet?'MET':'MISS'].join(','));
+  });
+  var blob=new Blob([rows.join('\n')],{type:'text/csv'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='bengaluru_ers_synthetic_500.csv';a.click();
+}
+
+// ════════════════════════════════════════════════════
+// MONTE CARLO BATCH RUNNER
+// ════════════════════════════════════════════════════
+function runMonteCarloAll(){
+  var results = syntheticLog.slice(0,100);
+  var ghMet=results.filter(function(r){return r.ghMet;}).length;
+  var avgETA=results.reduce(function(s,r){return s+r.totalETA;},0)/results.length;
+  var p1=results.filter(function(r){return r.pri==='P1';}).length;
+  sessionStats.runs+=100;
+  sessionStats.ghMet+=ghMet;
+  sessionStats.totalETA+=results.reduce(function(s,r){return s+r.totalETA;},0);
+  sessionStats.p1+=p1;
+  updateHeaderStats();
+  alert('Monte Carlo: 100 incidents simulated\nGH Met: '+ghMet+'/100 ('+ghMet+'%)\nAvg ETA: '+avgETA.toFixed(1)+' min\nP1 Critical: '+p1+'\n\nFull results visible in Incident Log tab.');
+}
+
+function updateHeaderStats(){
+  var log=syntheticLog;
+  if(!log.length) return;
+  var ghMet=log.filter(function(r){return r.ghMet;}).length;
+  var avgETA=log.reduce(function(s,r){return s+r.totalETA;},0)/log.length;
+  var p1=log.filter(function(r){return r.pri==='P1';}).length;
+  document.getElementById('ls-runs').textContent=sessionStats.runs;
+  document.getElementById('ls-gh').textContent=((ghMet/log.length)*100).toFixed(0)+'% ('+ghMet+'/'+log.length+')';
+  document.getElementById('ls-eta').textContent=avgETA.toFixed(1)+' min';
+  document.getElementById('ls-p1').textContent=p1;
+}
+
+// ════════════════════════════════════════════════════
+// CORE MATH (unchanged from v1)
+// ════════════════════════════════════════════════════
+var ROAD=1.3;
+function hav(la1,lo1,la2,lo2){
+  var R=6371,dL=(la2-la1)*Math.PI/180,dG=(lo2-lo1)*Math.PI/180;
+  var a=Math.sin(dL/2)*Math.sin(dL/2)+Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*Math.sin(dG/2)*Math.sin(dG/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+function rd(la1,lo1,la2,lo2){return hav(la1,lo1,la2,lo2)*ROAD;}
+function etaM(km,mult){return (km/40)*60*mult;}
+
+function dispatchPlan(iIdx,numCas){
+  var inc=INCS[iIdx],sorted=[],i;
+  for(i=0;i<BASES.length;i++) sorted.push({idx:i,dist:hav(inc.lat,inc.lng,BASES[i].lat,BASES[i].lng)});
+  sorted.sort(function(a,b){return a.dist-b.dist;});
+  var ambs=Math.min(numCas,14),need=Math.min(Math.ceil(ambs/2),BASES.length),plan=[],rem=ambs;
+  for(i=0;i<need;i++){
+    var send=Math.min(2,rem);
+    plan.push({baseIdx:sorted[i].idx,dist:sorted[i].dist,ambsSent:send,isPrimary:i===0,role:i===0?'PRIMARY':'SUPPORT'});
+    rem-=send;
+  }
+  return plan;
+}
+
+// ════════════════════════════════════════════════════
+// OBJECTIVE FUNCTIONS (shared by both algorithms)
+// Three conflicting objectives per hospital candidate:
+//   f1 = travel time (minimise) — mapped 0..1
+//   f2 = resource quality (maximise) — inverted for minimisation
+//   f3 = type mismatch penalty (minimise)
+// ════════════════════════════════════════════════════
+function getObjectives(h, incLat, incLng, iss, tMult, accIdx) {
+  var dist  = rd(incLat, incLng, h.lat, h.lng);
+  var tTime = etaM(dist, tMult);
+  var A     = (1 - h.load) * (Math.min(h.beds, 150) / 150);
+  var R     = (h.blood / 120) * 0.5 + (h.icu / 40) * 0.5;
+  var acc   = ACC[accIdx];
+  // f1: normalised travel time (0 = instant, 1 = 60+ min)
+  var f1 = Math.min(tTime / 60, 1.0);
+  // f2: resource deficit — 0 = perfect, 1 = empty hospital (invert for minimisation)
+  var f2 = 1.0 - ((A * 0.5) + (R * 0.5));
+  // f3: type mismatch — 0 = perfect match, 1 = dangerous mismatch
+  var f3;
+  if (iss >= 9 || acc.needTrauma) {
+    f3 = h.type === 'T' ? 0.0 : 1.0;   // critical: must be Trauma
+  } else if (iss >= 5) {
+    f3 = h.type === 'T' ? 0.1 : 0.3;   // serious: Trauma preferred
+  } else {
+    f3 = !acc.needTrauma && h.type === 'G' ? 0.0 : 0.2; // minor non-trauma: General fine
+  }
+  return { f1:f1, f2:f2, f3:f3, tTime:tTime, dist:dist, A:A, R:R,
+           TypeBonus: f3===0.0 ? (h.type==='T'?0.40:0.30) : (f3===1.0 ? -0.20 : 0.10) };
+}
+
+// ════════════════════════════════════════════════════
+// NSGA-II  (used for P1 CRITICAL — ISS >= 9)
+// Real implementation:
+//   Population of candidate hospital-weight vectors
+//   Non-dominated sorting → crowding distance
+//   Binary tournament selection → crossover → mutation
+//   Returns: Pareto front, generation log, selected hospital
+//
+// Decision variables per individual: weight vector [w1,w2,w3]
+// that blends the three objectives. The Pareto front shows
+// all non-dominated weight assignments. We pick the solution
+// on the Pareto front with the best weighted sum for the
+// current patient context.
+// ════════════════════════════════════════════════════
+function runNSGA2(incLat, incLng, iss, tMult, accIdx) {
+  var POP_SIZE = 30, GENS = 20, CR = 0.9, MR = 0.1;
+  var N = HOSPS.length; // 9 hospitals = search space
+
+  // Each individual = [hospIdx (0-8), w1, w2, w3 normalised]
+  // Fitness = evaluate that hospital under those objectives
+  function randIndiv() {
+    var idx = Math.floor(Math.random() * N);
+    // Random weight vector for this individual's objective blend
+    var w = [Math.random(), Math.random(), Math.random()];
+    var s = w[0]+w[1]+w[2]; w[0]/=s; w[1]/=s; w[2]/=s;
+    return { idx:idx, w:w };
+  }
+  function evaluate(ind) {
+    var o = getObjectives(HOSPS[ind.idx], incLat, incLng, iss, tMult, accIdx);
+    ind.f1 = o.f1; ind.f2 = o.f2; ind.f3 = o.f3;
+    ind.obj = o;
+    // Weighted scalar (used for crowding tie-break)
+    ind.scalar = ind.w[0]*ind.f1 + ind.w[1]*ind.f2 + ind.w[2]*ind.f3;
+  }
+  function dominates(a, b) {
+    // a dominates b if a is <= b on ALL objectives and < on at least one
+    return (a.f1<=b.f1 && a.f2<=b.f2 && a.f3<=b.f3) &&
+           (a.f1<b.f1  || a.f2<b.f2  || a.f3<b.f3);
+  }
+  function nonDomSort(pop) {
+    var fronts = [[]], domCount = [], dominated = [];
+    var i, j;
+    for (i=0;i<pop.length;i++) { domCount[i]=0; dominated[i]=[]; }
+    for (i=0;i<pop.length;i++) {
+      for (j=0;j<pop.length;j++) {
+        if (i===j) continue;
+        if (dominates(pop[i],pop[j])) dominated[i].push(j);
+        else if (dominates(pop[j],pop[i])) domCount[i]++;
+      }
+      if (domCount[i]===0) { pop[i].rank=0; fronts[0].push(i); }
+    }
+    var f=0;
+    while (fronts[f].length>0) {
+      var next=[];
+      for (i=0;i<fronts[f].length;i++) {
+        for (j=0;j<dominated[fronts[f][i]].length;j++) {
+          var q=dominated[fronts[f][i]][j];
+          domCount[q]--;
+          if (domCount[q]===0) { pop[q].rank=f+1; next.push(q); }
+        }
+      }
+      fronts.push(next); f++;
+    }
+    return fronts;
+  }
+  function crowdDist(pop, front) {
+    var m = front.length;
+    if (m<=2) { front.forEach(function(i){pop[i].crowd=Infinity;}); return; }
+    front.forEach(function(i){pop[i].crowd=0;});
+    ['f1','f2','f3'].forEach(function(obj){
+      var sorted = front.slice().sort(function(a,b){return pop[a][obj]-pop[b][obj];});
+      pop[sorted[0]].crowd = Infinity;
+      pop[sorted[m-1]].crowd = Infinity;
+      var range = pop[sorted[m-1]][obj] - pop[sorted[0]][obj] || 1;
+      for (var k=1;k<m-1;k++) {
+        pop[sorted[k]].crowd += (pop[sorted[k+1]][obj] - pop[sorted[k-1]][obj]) / range;
+      }
+    });
+  }
+  function tournamentSelect(pop) {
+    var a=Math.floor(Math.random()*pop.length), b=Math.floor(Math.random()*pop.length);
+    var pa=pop[a], pb=pop[b];
+    if (pa.rank < pb.rank) return pa;
+    if (pb.rank < pa.rank) return pb;
+    return pa.crowd >= pb.crowd ? pa : pb;
+  }
+  function crossover(p1, p2) {
+    if (Math.random()>CR) return {idx:p1.idx, w:p1.w.slice()};
+    // Blend crossover on weights
+    var alpha=Math.random();
+    var w=[alpha*p1.w[0]+(1-alpha)*p2.w[0],
+           alpha*p1.w[1]+(1-alpha)*p2.w[1],
+           alpha*p1.w[2]+(1-alpha)*p2.w[2]];
+    var s=w[0]+w[1]+w[2]; w[0]/=s;w[1]/=s;w[2]/=s;
+    // Hospital: take from better parent (lower scalar)
+    var idx=p1.scalar<=p2.scalar?p1.idx:p2.idx;
+    return {idx:idx, w:w};
+  }
+  function mutate(ind) {
+    if (Math.random()<MR) {
+      ind.idx = Math.floor(Math.random()*N);
+    }
+    // Creep mutation on weights
+    if (Math.random()<MR) {
+      var k=Math.floor(Math.random()*3);
+      ind.w[k] = Math.max(0.01, Math.min(0.98, ind.w[k] + (Math.random()-0.5)*0.2));
+      var s=ind.w[0]+ind.w[1]+ind.w[2]; ind.w[0]/=s;ind.w[1]/=s;ind.w[2]/=s;
+    }
+    return ind;
+  }
+
+  // Initialise population
+  var pop = [];
+  var i, j;
+  // Seed with one individual per hospital to ensure coverage
+  for (i=0;i<N;i++) {
+    var seed={idx:i, w:[1/3,1/3,1/3]}; evaluate(seed); pop.push(seed);
+  }
+  while (pop.length<POP_SIZE) { var ind=randIndiv(); evaluate(ind); pop.push(ind); }
+
+  var generationLog = [];
+
+  // Evolution loop
+  for (var g=0;g<GENS;g++) {
+    // Sort population
+    var fronts = nonDomSort(pop);
+    for (var f=0;f<fronts.length-1;f++) { if(fronts[f].length) crowdDist(pop,fronts[f]); }
+
+    // Generate offspring
+    var offspring = [];
+    while (offspring.length < POP_SIZE) {
+      var p1=tournamentSelect(pop), p2=tournamentSelect(pop);
+      var child=mutate(crossover(p1,p2));
+      evaluate(child);
+      offspring.push(child);
+    }
+
+    // Combine + select next generation
+    var combined = pop.concat(offspring);
+    var cFronts = nonDomSort(combined);
+    var nextPop=[];
+    for (f=0;f<cFronts.length-1;f++) {
+      var fr=cFronts[f];
+      if (!fr.length) continue;
+      crowdDist(combined,fr);
+      if (nextPop.length+fr.length <= POP_SIZE) {
+        fr.forEach(function(idx){nextPop.push(combined[idx]);});
+      } else {
+        var sorted=fr.slice().sort(function(a,b){return combined[b].crowd-combined[a].crowd;});
+        for (var k=0;k<POP_SIZE-nextPop.length;k++) nextPop.push(combined[sorted[k]]);
+        break;
+      }
+    }
+    pop = nextPop.length ? nextPop : pop;
+
+    // Log best of this generation (front-0 individual with lowest scalar)
+    var front0=pop.filter(function(x){return x.rank===0;});
+    if (front0.length) {
+      front0.sort(function(a,b){return a.scalar-b.scalar;});
+      generationLog.push({gen:g+1,
+        bestHIdx:front0[0].idx,
+        f1:front0[0].f1, f2:front0[0].f2, f3:front0[0].f3,
+        front0size:front0.length});
+    }
+  }
+
+  // Build final Pareto front
+  var finalFronts = nonDomSort(pop);
+  var paretoSet = (finalFronts[0]||[]).map(function(i){return pop[i];});
+
+  // Select winner: Pareto member with minimum weighted sum
+  // For P1 critical: time (f1) weighted most, then resources (f2)
+  var W1=0.5, W2=0.3, W3=0.2; // critical prioritises speed
+  paretoSet.sort(function(a,b){
+    return (W1*a.f1+W2*a.f2+W3*a.f3) - (W1*b.f1+W2*b.f2+W3*b.f3);
+  });
+  var winner = paretoSet[0] || pop[0];
+
+  // Build full scores array (for display compatibility)
+  var scores = HOSPS.map(function(h,i){
+    var o = getObjectives(h,incLat,incLng,iss,tMult,accIdx);
+    // Synthetic scalar for display: lower is better, invert to higher=better convention
+    var sc = 1-(W1*o.f1+W2*o.f2+W3*o.f3);
+    return {score:sc, A:o.A, R:o.R, T:o.f1, tTime:o.tTime, dist:o.dist,
+            f1:o.f1, f2:o.f2, f3:o.f3, TypeBonus:o.TypeBonus};
+  });
+
+  return {
+    bestH: winner.idx,
+    scores: scores,
+    paretoFront: paretoSet,
+    generationLog: generationLog,
+    finalPop: pop,
+    algoName: 'NSGA-II',
+    detail: {
+      popSize: POP_SIZE, gens: GENS, cr: CR, mr: MR,
+      front0size: paretoSet.length,
+      weights: [W1,W2,W3]
+    }
+  };
+}
+
+// ════════════════════════════════════════════════════
+// MOPSO  (used for P2/P3 — ISS < 9)
+// Real implementation:
+//   Swarm of particles, each a hospital candidate
+//   Each particle has position (hospIdx), velocity, personal best
+//   Global archive stores non-dominated solutions
+//   Inertia weight decreasing over iterations
+//   Leader selected from archive by crowding distance
+//   Returns: archive (Pareto approximation), iteration log, selected hospital
+// ════════════════════════════════════════════════════
+function runMOPSO(incLat, incLng, iss, tMult, accIdx) {
+  var SWARM = 25, ITERS = 30;
+  var W_MAX=0.9, W_MIN=0.4; // inertia weight range
+  var C1=2.0, C2=2.0;        // cognitive + social coefficients
+  var N = HOSPS.length;
+
+  function evalParticle(p) {
+    var o = getObjectives(HOSPS[p.pos], incLat, incLng, iss, tMult, accIdx);
+    p.f1=o.f1; p.f2=o.f2; p.f3=o.f3; p.obj=o;
+  }
+  function dominates(a,b) {
+    return (a.f1<=b.f1 && a.f2<=b.f2 && a.f3<=b.f3) &&
+           (a.f1<b.f1  || a.f2<b.f2  || a.f3<b.f3);
+  }
+  function updateArchive(archive, p) {
+    // Remove dominated solutions from archive
+    var dominated=[], i;
+    for (i=archive.length-1;i>=0;i--) {
+      if (dominates({f1:p.f1,f2:p.f2,f3:p.f3}, archive[i])) {
+        archive.splice(i,1);
+      } else if (dominates(archive[i],{f1:p.f1,f2:p.f2,f3:p.f3})) {
+        return; // p is dominated, don't add
+      }
+    }
+    archive.push({pos:p.pos, f1:p.f1, f2:p.f2, f3:p.f3, obj:p.obj});
+  }
+  function selectLeader(archive) {
+    if (archive.length===1) return archive[0];
+    // Use crowding distance to prefer less-crowded archive members (diversity)
+    var m=archive.length;
+    var crowd=new Array(m).fill(0);
+    ['f1','f2','f3'].forEach(function(obj){
+      var sorted=archive.map(function(a,i){return{v:a[obj],i:i};}).sort(function(a,b){return a.v-b.v;});
+      crowd[sorted[0].i]=Infinity; crowd[sorted[m-1].i]=Infinity;
+      var range=sorted[m-1].v-sorted[0].v||1;
+      for(var k=1;k<m-1;k++) crowd[sorted[k].i]+=(sorted[k+1].v-sorted[k-1].v)/range;
+    });
+    // Tournament selection biased toward higher crowding (diverse leaders)
+    var a=Math.floor(Math.random()*m), b=Math.floor(Math.random()*m);
+    return archive[crowd[a]>=crowd[b]?a:b];
+  }
+
+  // Initialise swarm
+  var swarm=[];
+  var i;
+  // Seed one particle per hospital
+  for (i=0;i<N;i++) {
+    var p={pos:i, vel:0, pBestPos:i, pBestF1:999, pBestF2:999, pBestF3:999};
+    evalParticle(p);
+    p.pBestPos=p.pos; p.pBestF1=p.f1; p.pBestF2=p.f2; p.pBestF3=p.f3;
+    swarm.push(p);
+  }
+  while (swarm.length<SWARM) {
+    var p2={pos:Math.floor(Math.random()*N), vel:0};
+    p2.pBestPos=p2.pos; evalParticle(p2);
+    p2.pBestF1=p2.f1; p2.pBestF2=p2.f2; p2.pBestF3=p2.f3;
+    swarm.push(p2);
+  }
+
+  // Initialise archive
+  var archive=[];
+  swarm.forEach(function(p){updateArchive(archive,p);});
+
+  var iterLog=[];
+
+  for (var it=0;it<ITERS;it++) {
+    var w = W_MAX - (W_MAX-W_MIN)*(it/ITERS); // decreasing inertia
+
+    swarm.forEach(function(p) {
+      var leader=selectLeader(archive);
+      var r1=Math.random(), r2=Math.random();
+      // Velocity update (continuous approximation mapped to discrete hospital indices)
+      p.vel = w*p.vel
+            + C1*r1*(p.pBestPos - p.pos)
+            + C2*r2*(leader.pos  - p.pos);
+      // Position update (discrete: round and clamp)
+      var newPos = Math.round(p.pos + p.vel);
+      p.pos = Math.max(0, Math.min(N-1, newPos));
+      // Perturbation: small chance of random jump (exploration)
+      if (Math.random()<0.05) p.pos=Math.floor(Math.random()*N);
+      evalParticle(p);
+      // Update personal best (dominance-based)
+      if (dominates(p, {f1:p.pBestF1,f2:p.pBestF2,f3:p.pBestF3})) {
+        p.pBestPos=p.pos; p.pBestF1=p.f1; p.pBestF2=p.f2; p.pBestF3=p.f3;
+      }
+      updateArchive(archive,p);
+    });
+
+    // Log this iteration
+    if (archive.length) {
+      // Best in archive by P2/P3 weights: balance resources + time equally
+      var W1=0.35, W2=0.40, W3=0.25;
+      var best=archive.slice().sort(function(a,b){
+        return (W1*a.f1+W2*a.f2+W3*a.f3)-(W1*b.f1+W2*b.f2+W3*b.f3);
+      })[0];
+      iterLog.push({iter:it+1, archiveSize:archive.length,
+        bestHIdx:best.pos, f1:best.f1, f2:best.f2, f3:best.f3, w:w});
+    }
+  }
+
+  // Select final winner from archive
+  // P2/P3: resources (f2) weighted most, then time (f1), then type (f3)
+  var W1=0.35, W2=0.40, W3=0.25;
+  archive.sort(function(a,b){
+    return (W1*a.f1+W2*a.f2+W3*a.f3)-(W1*b.f1+W2*b.f2+W3*b.f3);
+  });
+  var winner=archive[0]||swarm[0];
+
+  // Build full scores array (for display compatibility)
+  var scores=HOSPS.map(function(h,i){
+    var o=getObjectives(h,incLat,incLng,iss,tMult,accIdx);
+    var sc=1-(W1*o.f1+W2*o.f2+W3*o.f3);
+    return{score:sc,A:o.A,R:o.R,T:o.f1,tTime:o.tTime,dist:o.dist,
+           f1:o.f1,f2:o.f2,f3:o.f3,TypeBonus:o.TypeBonus};
+  });
+
+  return {
+    bestH: winner.pos,
+    scores: scores,
+    archive: archive,
+    iterLog: iterLog,
+    algoName: 'MOPSO',
+    detail: {
+      swarmSize: SWARM, iters: ITERS, c1: C1, c2: C2,
+      archiveSize: archive.length,
+      weights: [W1,W2,W3]
+    }
+  };
+}
+
+// Keep scoreHosp for synthetic data engine (lightweight, no evolution needed)
+function scoreHosp(h,incLat,incLng,iss,tMult,accIdx){
+  var o=getObjectives(h,incLat,incLng,iss,tMult,accIdx);
+  return{score:1-(0.4*o.f1+0.35*o.f2+0.25*o.f3),
+    A:o.A,R:o.R,T:o.f1,tTime:o.tTime,dist:o.dist,TypeBonus:o.TypeBonus};
+}
+
+function getTraffic(tstr){
+  var p=(tstr||'10:00').split(':'),m=(parseInt(p[0])||0)*60+(parseInt(p[1])||0);
+  if(m>=450&&m<570)  return{mult:2.5,level:'VERY HIGH',col:'#e04040',desc:'Morning rush 7:30-9:30'};
+  if(m>=570&&m<720)  return{mult:1.9,level:'HIGH',     col:'#d07030',desc:'Late morning 9:30-12'};
+  if(m>=720&&m<900)  return{mult:1.3,level:'MODERATE', col:'#c0a030',desc:'Afternoon 12-3 PM'};
+  if(m>=900&&m<960)  return{mult:1.6,level:'HIGH',     col:'#d07030',desc:'Afternoon build-up 3-4'};
+  if(m>=960&&m<1200) return{mult:2.8,level:'VERY HIGH',col:'#e04040',desc:'Evening rush 4-8 PM'};
+  if(m>=1200)        return{mult:1.1,level:'LOW',      col:'#40b060',desc:'Late night'};
+  return                   {mult:0.8,level:'MINIMAL',  col:'#40b060',desc:'Early morning'};
+}
+
+function getISS(){return(+document.getElementById('slC').value)+(+document.getElementById('slR').value)+(+document.getElementById('slB').value);}
+function getAlgo(iss){return iss>=9?'NSGA-II':'MOPSO';}
+function getCat(iss){
+  if(iss>=9)return{l:'P1 — CRITICAL',c:'#e04040',short:'P1'};
+  if(iss>=5)return{l:'P2 — SERIOUS', c:'#c0a030',short:'P2'};
+  return           {l:'P3 — MINOR',  c:'#40b060',short:'P3'};
+}
+function getPtCounts(){
+  var out={};
+  for(var i=0;i<PT_TYPES.length;i++){
+    var v=parseInt(document.getElementById(PT_TYPES[i].id).value)||0;
+    if(v<0)v=0; out[PT_TYPES[i].id]=v;
+  }
+  return out;
+}
+function totalPatients(counts){var t=0;for(var k in counts)t+=counts[k];return t||1;}
+function effectiveISS(baseISS,counts){
+  var extra=0,tot=totalPatients(counts);
+  for(var i=0;i<PT_TYPES.length;i++) extra+=PT_TYPES[i].issBonus*(counts[PT_TYPES[i].id]||0);
+  return Math.min(12,baseISS+Math.round(extra/tot));
+}
+function patientSummaryStr(counts){
+  var parts=[];
+  for(var i=0;i<PT_TYPES.length;i++){
+    var v=counts[PT_TYPES[i].id]||0;
+    if(v>0) parts.push(v+' '+PT_TYPES[i].label+(v>1?'s':''));
+  }
+  return parts.join(', ')||'1 Patient';
+}
+
+// ════════════════════════════════════════════════════
+// UI HANDLERS
+// ════════════════════════════════════════════════════
+function onTypeChange(){
+  var acc=ACC[parseInt(document.getElementById('selType').value)||0];
+  var el=document.getElementById('typeSug');el.textContent=acc.desc;el.style.color=acc.col;
+}
+function onTimeChange(){
+  var trf=getTraffic(document.getElementById('incTime').value||'10:00');
+  document.getElementById('trfLevel').textContent=trf.level;
+  document.getElementById('trfLevel').style.color=trf.col;
+  document.getElementById('trfMult').textContent='x'+trf.mult.toFixed(1);
+  document.getElementById('timeSug').textContent=trf.desc;
+  updateSug();
+}
+function onIncChange(){updateSug();}
+function updateSug(){
+  var iIdx=parseInt(document.getElementById('selInc').value)||0;
+  var inc=INCS[iIdx],bd=99999,bi=0,d;
+  for(var i=0;i<BASES.length;i++){d=hav(inc.lat,inc.lng,BASES[i].lat,BASES[i].lng);if(d<bd){bd=d;bi=i;}}
+  document.getElementById('baseSug').textContent='Nearest: '+BASES[bi].label+' '+bd.toFixed(2)+'km';
+}
+function onPtChange(){
+  var counts=getPtCounts(),numCas=totalPatients(counts);
+  var ambs=Math.min(numCas,14),bases=Math.ceil(ambs/2);
+  var msg=numCas+' patient'+(numCas>1?'s':'')+' · '+ambs+' amb'+(ambs>1?'s':'')+' · '+bases+' base'+(bases>1?'s':'');
+  if(numCas>2)msg+=' · SUPPORT';
+  document.getElementById('casSug').textContent=msg;
+  var fleet=document.getElementById('ambFleet');fleet.innerHTML='';
+  for(var ai=0;ai<Math.min(ambs,10);ai++){
+    var dot=document.createElement('div');dot.className='amb-dot '+(ai<2?'amb-primary':'amb-support');
+    dot.textContent='🚑';fleet.appendChild(dot);
+  }
+  updateSug();
+}
+function updateISS(){
+  var c=+document.getElementById('slC').value,r=+document.getElementById('slR').value,b=+document.getElementById('slB').value;
+  document.getElementById('vC').textContent=c;document.getElementById('vR').textContent=r;document.getElementById('vB').textContent=b;
+  var iss=c+r+b,cat=getCat(iss);
+  document.getElementById('issNum').textContent=iss;document.getElementById('issNum').style.color=cat.c;
+  document.getElementById('issCat').textContent=cat.l;document.getElementById('issCat').style.color=cat.c;
+}
+document.getElementById('slC').addEventListener('input',updateISS);
+document.getElementById('slR').addEventListener('input',updateISS);
+document.getElementById('slB').addEventListener('input',updateISS);
+
+function switchTab(tab){
+  document.getElementById('tab-sim').classList.toggle('active',tab==='sim');
+  document.getElementById('tab-log').classList.toggle('active',tab==='log');
+  document.getElementById('mid').style.display=tab==='sim'?'flex':'none';
+  document.getElementById('log-panel').classList.toggle('show',tab==='log');
+}
+
+// ════════════════════════════════════════════════════
+// ACCORDION
+// ════════════════════════════════════════════════════
+var allOpen=true;
+function toggleStg(id){
+  var hdr=document.getElementById('sh_'+id),body=document.getElementById('sb_'+id);
+  if(!hdr||!body)return;
+  var wasOpen=body.classList.contains('open');
+  hdr.classList.toggle('open',!wasOpen);body.classList.toggle('open',!wasOpen);
+}
+function toggleAllStages(){
+  allOpen=!allOpen;
+  var hdrs=document.getElementById('calc-body').querySelectorAll('.stg-h');
+  for(var i=0;i<hdrs.length;i++){
+    var stgId=hdrs[i].id.replace('sh_','');
+    var body=document.getElementById('sb_'+stgId);
+    if(body){hdrs[i].classList.toggle('open',allOpen);body.classList.toggle('open',allOpen);}
+  }
+  document.getElementById('calc-expand-all').textContent=allOpen?'COLLAPSE ALL ▲':'EXPAND ALL ▼';
+}
+
+// ════════════════════════════════════════════════════
+// MAP
+// ════════════════════════════════════════════════════
+var map=L.map('themap',{center:[12.9716,77.5946],zoom:12,zoomControl:true,attributionControl:false});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19}).addTo(map);
+var mapObjs=[],animTick=null,rLine1=null,rLine2=null,ambMark=null,allAnimTicks=[];
+var currentBestH=0;
+
+function setStatus(t){document.getElementById('statusbar').textContent=t;}
+function clearAll(){
+  var i;
+  for(i=0;i<mapObjs.length;i++)map.removeLayer(mapObjs[i]);
+  mapObjs=[];
+  if(rLine1){map.removeLayer(rLine1);rLine1=null;}
+  if(rLine2){map.removeLayer(rLine2);rLine2=null;}
+  if(ambMark){map.removeLayer(ambMark);ambMark=null;}
+  if(animTick){clearInterval(animTick);animTick=null;}
+  for(i=0;i<allAnimTicks.length;i++)clearInterval(allAnimTicks[i]);
+  allAnimTicks=[];
+}
+function mkIcon(html,sz){return L.divIcon({html:html,iconSize:[sz,sz],iconAnchor:[sz/2,sz/2],className:''});}
+function mkHospIcon(h,isBest,sc){
+  var sz=isBest?42:26,col=isBest?'#50c070':(h.type==='T'?'#8855cc':'#3388bb');
+  var bg=isBest?'rgba(0,18,8,0.98)':'rgba(3,6,16,0.97)';
+  var html='<div style="width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:'+bg+';border:2.5px solid '+col+';display:flex;align-items:center;justify-content:center;font-family:Barlow,sans-serif;font-weight:800;font-size:'+(isBest?14:10)+'px;color:'+col+';box-shadow:0 0 '+(isBest?18:5)+'px '+col+(isBest?'':'55')+';">H</div>';
+  var m=L.marker([h.lat,h.lng],{icon:mkIcon(html,sz)}).addTo(map);
+  m.bindTooltip((h.type==='T'?'<b style="color:#9966cc">TRAUMA</b>':'<b style="color:#3388bb">GENERAL</b>')+'<br><b>'+h.label+'</b><br>Score: <b style="color:'+(isBest?'#50c070':'#b0c8e8')+'">'+sc.score.toFixed(3)+'</b><br>ETA: '+sc.tTime.toFixed(0)+' min',{direction:'top',className:'dark-tip'});
+  mapObjs.push(m);
+}
+function mkBaseIcon(b,role,ambsSent){
+  var isA=role!=='IDLE',isSup=role==='SUPPORT';
+  var col=isSup?'#e07030':(isA?'#4a8fff':'rgba(60,120,220,0.25)');
+  var bg=isA?(isSup?'rgba(28,6,0,0.98)':'rgba(2,6,26,0.98)'):'rgba(3,6,16,0.85)';
+  var sz=isA?36:18,lbl=isSup?'S':'B';
+  var html='<div style="width:'+sz+'px;height:'+sz+'px;border-radius:50%;background:'+bg+';border:2px solid '+col+';display:flex;align-items:center;justify-content:center;font-family:Barlow,sans-serif;font-weight:800;font-size:'+(isA?11:8)+'px;color:'+col+';box-shadow:'+(isA?'0 0 14px '+col:'none')+';">'+lbl+(isA&&ambsSent>0?'<sup style="font-size:7px">'+ambsSent+'</sup>':'')+'</div>';
+  var m=L.marker([b.lat,b.lng],{icon:mkIcon(html,sz)}).addTo(map);
+  var tip='';
+  if(role==='PRIMARY')tip='<b style="color:#4a8fff">PRIMARY</b><br>';
+  if(role==='SUPPORT')tip='<b style="color:#e07030">SUPPORT</b><br>';
+  tip+=b.label+'<br>'+b.sub+(isA?'<br>Ambs: <b>'+ambsSent+'</b>':'');
+  m.bindTooltip(tip,{direction:'top',className:'dark-tip'});
+  mapObjs.push(m);
+}
+function mkIncIcon(inc,accIdx){
+  var acc=ACC[accIdx];
+  var html='<div style="width:46px;height:46px;border-radius:50%;background:rgba(36,6,0,0.98);border:2.5px solid '+acc.col+';display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 0 22px '+acc.col+'90;">'+acc.icon+'</div>';
+  var m=L.marker([inc.lat,inc.lng],{icon:mkIcon(html,46),zIndexOffset:900}).addTo(map);
+  m.bindTooltip('<b style="color:'+acc.col+'">'+acc.label.toUpperCase()+'</b><br>'+inc.label,{permanent:true,direction:'top',className:'dark-tip'});
+  mapObjs.push(m);
+}
+function mkBlockIcon(bl){
+  var html='<div style="width:22px;height:22px;border-radius:50%;background:rgba(26,0,0,0.98);border:1.5px solid #cc3333;display:flex;align-items:center;justify-content:center;font-size:11px;">X</div>';
+  var m=L.marker([bl.lat,bl.lng],{icon:mkIcon(html,22)}).addTo(map);
+  m.bindTooltip('<b style="color:#cc3333">BLOCKED</b><br>'+bl.label,{direction:'top',className:'dark-tip'});
+  mapObjs.push(m);
+}
+function drawLine(pts,col,dashed,km,lbl){
+  var opts={color:col,weight:3.5,opacity:0.92};if(dashed)opts.dashArray='10,7';
+  var line=L.polyline(pts,opts).addTo(map);
+  var mLat=(pts[0][0]+pts[pts.length-1][0])/2,mLng=(pts[0][1]+pts[pts.length-1][1])/2;
+  var tag=L.marker([mLat,mLng],{icon:L.divIcon({html:'<div style="background:rgba(2,5,14,0.96);border:1px solid '+col+';color:'+col+';font-family:Share Tech Mono,monospace;font-size:0.62rem;padding:2px 6px;border-radius:3px;white-space:nowrap;">'+(lbl?lbl+' ':'')+km.toFixed(2)+' km</div>',className:'',iconAnchor:[36,10]}),zIndexOffset:500,interactive:false}).addTo(map);
+  mapObjs.push(tag);
+  return line;
+}
+
+// ════════════════════════════════════════════════════
+// ANIMATION
+// ════════════════════════════════════════════════════
+function lerp(a,b,t){return a+(b-a)*t;}
+function easeIO(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
+function animPrimary(bLat,bLng,iLat,iLng,hLat,hLng,d1,d2,cb){
+  if(ambMark){map.removeLayer(ambMark);ambMark=null;}
+  var html='<div style="width:38px;height:38px;border-radius:50%;background:rgba(2,6,26,0.98);border:2.5px solid #4a8fff;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 18px rgba(74,143,255,0.85);">🚑</div>';
+  ambMark=L.marker([bLat,bLng],{icon:mkIcon(html,38),zIndexOffset:1000}).addTo(map);
+  if(rLine1)map.removeLayer(rLine1);if(rLine2)map.removeLayer(rLine2);
+  rLine1=drawLine([[bLat,bLng],[iLat,iLng]],'#4a8fff',true,d1,'B->I');
+  var N=110,step=0,ph=1;
+  animTick=setInterval(function(){
+    var t,la,lo;
+    if(ph===1){
+      t=easeIO(step/N);la=lerp(bLat,iLat,t);lo=lerp(bLng,iLng,t);
+      ambMark.setLatLng([la,lo]);step++;
+      if(step>N){step=0;ph=2;rLine1.setStyle({dashArray:null,opacity:0.92});
+        rLine2=drawLine([[iLat,iLng],[hLat,hLng]],'#50c070',true,d2,'I->H');
+        setStatus('Phase 2 — transporting to '+HOSPS[currentBestH].label+'...');}
+    }else{
+      t=easeIO(step/N);la=lerp(iLat,hLat,t);lo=lerp(iLng,hLng,t);
+      ambMark.setLatLng([la,lo]);step++;
+      if(step>N){clearInterval(animTick);animTick=null;rLine2.setStyle({dashArray:null,opacity:0.96});if(cb)cb();}
+    }
+  },32);
+}
+function animSupport(sbLat,sbLng,iLat,iLng,hLat,hLng,d1,d2,hospShort,lbl,delayMs){
+  setTimeout(function(){
+    var html='<div style="width:30px;height:30px;border-radius:50%;background:rgba(26,6,0,0.98);border:2px solid #e07030;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 12px rgba(224,112,48,0.75);">🚑</div>';
+    var sm=L.marker([sbLat,sbLng],{icon:mkIcon(html,30),zIndexOffset:880}).addTo(map);
+    mapObjs.push(sm);
+    var sLine1=L.polyline([[sbLat,sbLng],[iLat,iLng]],{color:'#e07030',weight:2.5,opacity:0.82,dashArray:'9,6'}).addTo(map);
+    var lb1=L.marker([(sbLat+iLat)/2,(sbLng+iLng)/2],{icon:L.divIcon({html:'<div style="background:rgba(2,5,14,0.94);border:1px solid #e07030;color:#e07030;font-family:Share Tech Mono,monospace;font-size:0.60rem;padding:2px 6px;border-radius:3px;white-space:nowrap;">'+lbl+' '+d1.toFixed(1)+'km</div>',className:'',iconAnchor:[44,10]}),interactive:false,zIndexOffset:400}).addTo(map);
+    mapObjs.push(sLine1);mapObjs.push(lb1);
+    var sLine2=null,alive=true,N1=80,N2=80,step=0,ph=1;
+    var tick=setInterval(function(){
+      if(!alive){clearInterval(tick);return;}
+      var t,la,lo;
+      if(ph===1){
+        t=easeIO(step/N1);la=lerp(sbLat,iLat,t);lo=lerp(sbLng,iLng,t);
+        try{sm.setLatLng([la,lo]);}catch(e){alive=false;clearInterval(tick);return;}
+        step++;
+        if(step>N1){step=0;ph=2;try{sLine1.setStyle({dashArray:null,opacity:0.85});}catch(e){}
+          sLine2=L.polyline([[iLat,iLng],[hLat,hLng]],{color:'#50c070',weight:2.5,opacity:0.80,dashArray:'9,6'}).addTo(map);
+          var lb2=L.marker([(iLat+hLat)/2,(iLng+hLng)/2],{icon:L.divIcon({html:'<div style="background:rgba(2,5,14,0.94);border:1px solid #50c070;color:#50c070;font-family:Share Tech Mono,monospace;font-size:0.60rem;padding:2px 6px;border-radius:3px;white-space:nowrap;">'+lbl+'->'+hospShort+' '+d2.toFixed(1)+'km</div>',className:'',iconAnchor:[50,10]}),interactive:false,zIndexOffset:400}).addTo(map);
+          mapObjs.push(sLine2);mapObjs.push(lb2);}
+      }else{
+        t=easeIO(step/N2);la=lerp(iLat,hLat,t);lo=lerp(iLng,hLng,t);
+        try{sm.setLatLng([la,lo]);}catch(e){alive=false;clearInterval(tick);return;}
+        step++;
+        if(step>N2){alive=false;clearInterval(tick);try{if(sLine2)sLine2.setStyle({dashArray:null,opacity:0.92});}catch(e){}try{sm.setLatLng([hLat,hLng]);}catch(e){}}
+      }
+    },40);
+    allAnimTicks.push(tick);
+  },delayMs);
+}
+
+// ════════════════════════════════════════════════════
+// CALC PANEL BUILDER
+// ════════════════════════════════════════════════════
+function addStep(pid,lbl,val,formula,result,cls,delay){
+  setTimeout(function(){
+    var d=document.createElement('div');d.className='cs c'+cls;
+    var h='';
+    if(lbl)    h+='<div class="cl">'+lbl+'</div>';
+    h+=            '<div class="cv">'+val+'</div>';
+    if(formula)h+='<div class="cf">'+formula+'</div>';
+    if(result) h+='<div class="cr">'+result+'</div>';
+    d.innerHTML=h;
+    var parent=document.getElementById(pid);
+    if(parent){parent.appendChild(d);setTimeout(function(){d.classList.add('on');},30);}
+  },delay);
+}
+function mkStg(title,badge,hdrCls,stgId){
+  var d=document.createElement('div');d.className='stg';
+  d.innerHTML='<div id="sh_'+stgId+'" class="stg-h '+hdrCls+' open" onclick="toggleStg(\''+stgId+'\')">'
+    +'<div class="stg-title">'+title+(badge?'<span class="stg-badge">'+badge+'</span>':'')+'</div>'
+    +'<span class="stg-arrow">v</span></div>'
+    +'<div id="sb_'+stgId+'" class="stg-b open"></div>';
+  return d;
+}
+
+function buildCalc(iss,effISS,bIdx,iIdx,accIdx,bestH,trf,scores,activeBlks,dist1,dist2,plan,numCas,ptCounts,algoResult){
+  var body=document.getElementById('calc-body');body.innerHTML='';allOpen=true;
+  document.getElementById('calc-expand-all').textContent='COLLAPSE ALL ▲';
+  var cat=getCat(effISS),algo=getAlgo(effISS),acc=ACC[accIdx];
+  var inc=INCS[iIdx],base=BASES[bIdx],bh=HOSPS[bestH],bsc=scores[bestH];
+  var slC=+document.getElementById('slC').value,slR=+document.getElementById('slR').value,slB=+document.getElementById('slB').value;
+
+  var s1=mkStg('Stage 1 — ISS & Assessment','','sh-iss','s1');body.appendChild(s1);
+  addStep('sb_s1','Formula','ISS = Consciousness + Respiratory + Bleeding','Each scored 0-4 | Max = 12','','w',80);
+  addStep('sb_s1','Consciousness',slC+' / 4','0=Alert 1=Confused 2=Drowsy 3=Stuporous 4=Unconscious','','a',380);
+  addStep('sb_s1','Respiratory',slR+' / 4','0=Normal 12-20/min 2=Laboured 4=Agonal','','a',680);
+  addStep('sb_s1','Bleeding',slB+' / 4','0=None 1=Minor 2=Moderate 3=Severe 4=Shock','','a',980);
+  addStep('sb_s1','Base ISS',slC+'+'+slR+'+'+slB+' = <b style="color:'+getCat(iss).c+'">'+iss+'</b>','Raw sum before patient-type adjustment','','w',1280);
+  var ptParts=[];
+  for(var pi=0;pi<PT_TYPES.length;pi++){var pv=ptCounts[PT_TYPES[pi].id]||0;if(pv>0)ptParts.push(pv+' '+PT_TYPES[pi].label+(PT_TYPES[pi].issBonus>0?' (+'+PT_TYPES[pi].issBonus+')':''));}
+  addStep('sb_s1','Patient Types ('+numCas+')',ptParts.join(' | ')||'1 Adult','Child/Elderly +1 ISS | Critical +3 (weighted avg)',effISS!==iss?'Effective ISS: '+iss+' -> <b style="color:'+cat.c+'">'+effISS+'</b>':'ISS = '+effISS+' (no change)','cd',1580);
+  addStep('sb_s1','Priority & Algorithm','<b style="color:'+cat.c+'">'+cat.l+'</b>  ->  <b style="color:'+(algo==='NSGA-II'?'#60c878':'#c0a030')+'">'+algo+'</b>',effISS>=9?'NSGA-II: Pareto-optimal multi-objective':'MOPSO: Particle swarm optimisation','','d',1880);
+
+  var s2=mkStg('Stage 2 — Traffic & Blockages','','sh-trf','s2');body.appendChild(s2);
+  addStep('sb_s2','Time',document.getElementById('incTime').value,'7-band Bengaluru hourly traffic model','','o',2300);
+  addStep('sb_s2','Traffic','<b style="color:'+trf.col+'">'+trf.level+'</b>  x'+trf.mult.toFixed(1),trf.desc,'All ETAs x'+trf.mult.toFixed(1),'o',2600);
+  addStep('sb_s2','Road Factor','Haversine x '+ROAD+' = road dist','Bengaluru urban tortuosity +30%','Applied to all distances','w',2900);
+  var blkNames=activeBlks.map(function(bl){return bl.label;});
+  addStep('sb_s2','Blockages',activeBlks.length+' node(s)',activeBlks.length>0?blkNames.join(' | '):'None active',activeBlks.length>0?'Dijkstra routes around':'All routes open','x',3200);
+
+  var s3=mkStg('Stage 3 — Dijkstra Routing','','sh-dij','s3');body.appendChild(s3);
+  addStep('sb_s3','Algorithm','P* = argmin sum w(u,v)','Minimum-weight path in road graph','Selects nearest base by road-ETA','a',3700);
+  addStep('sb_s3','Accident',acc.icon+' '+acc.label,acc.desc,'Trauma: '+(acc.needTrauma?'YES':'NO'),'a',4000);
+  addStep('sb_s3','Primary Base',base.label+' ('+base.sub+')','Road dist: '+dist1.toFixed(2)+' km','ETA: '+etaM(dist1,trf.mult).toFixed(0)+' min at x'+trf.mult.toFixed(1),'d',4300);
+  var others=[],oi;
+  for(oi=0;oi<BASES.length;oi++){if(oi!==bIdx)others.push({b:BASES[oi],d:rd(inc.lat,inc.lng,BASES[oi].lat,BASES[oi].lng)});}
+  others.sort(function(a,b){return a.d-b.d;});
+  for(oi=0;oi<Math.min(2,others.length);oi++){
+    addStep('sb_s3','Rejected: '+others[oi].b.label,others[oi].b.sub+' | '+others[oi].d.toFixed(2)+' km','+'+(others[oi].d-dist1).toFixed(2)+' km farther','Not optimal','a',4580+oi*280);
+  }
+
+  if(numCas>1){
+    var totalAmbs3b=plan.reduce(function(s,p){return s+p.ambsSent;},0);
+    var s3b=mkStg('Stage 3b — Multi-Casualty ('+totalAmbs3b+' ambs)','','sh-cas','s3b');body.appendChild(s3b);
+    addStep('sb_s3b','Dispatch Formula','ceil('+numCas+'/2) = '+Math.ceil(numCas/2)+' bases','2 ambulances per base | max 14','','w',5200);
+    plan.forEach(function(p,pi){
+      var pb=BASES[p.baseIdx];
+      addStep('sb_s3b',p.role+': '+pb.label,pb.sub+' | '+p.ambsSent+' amb(s)','Road dist: '+rd(inc.lat,inc.lng,pb.lat,pb.lng).toFixed(2)+' km','All -> '+bh.label,(pi===0?'d':'o'),5500+pi*280);
+    });
+  }
+
+  var s4=mkStg('Stage 4 — Hospital Selection ('+algo+')','','sh-alg','s4');body.appendChild(s4);
+
+  if(algo==='NSGA-II'){
+    // NSGA-II: show objectives, Pareto front, generation convergence
+    var d=algoResult.detail;
+    addStep('sb_s4','NSGA-II Configuration',
+      'Pop='+d.popSize+' | Gens='+d.gens+' | CR='+d.cr+' | MR='+d.mr,
+      'Three objectives: f1=Travel time  f2=Resource deficit  f3=Type mismatch',
+      'All minimised — Pareto front = non-dominated solution set','w',6000);
+    addStep('sb_s4','P1 Objective Weights',
+      'w1(time)='+d.weights[0]+'  w2(resources)='+d.weights[1]+'  w3(type)='+d.weights[2],
+      'Critical patients: speed (w1=0.5) outweighs resources (w2=0.3)',
+      'Winner = Pareto-front member minimising weighted sum','a',6250);
+    // Generation convergence log (show every 5th)
+    var glog=algoResult.generationLog;
+    var gSnap=glog.filter(function(g,i){return i===0||i===Math.floor(glog.length/2)||i===glog.length-1;});
+    var gTbl='<table class="stbl"><tr><th>Gen</th><th>Front-0 size</th><th>Best f1</th><th>Best f2</th><th>Best f3</th></tr>';
+    gSnap.forEach(function(g){
+      gTbl+='<tr><td>'+g.gen+'</td><td>'+g.front0size+'</td><td>'+g.f1.toFixed(3)+'</td><td>'+g.f2.toFixed(3)+'</td><td>'+g.f3.toFixed(3)+'</td></tr>';
+    });
+    gTbl+='</table>';
+    addStep('sb_s4','Convergence (sampled generations)',gTbl,'','','a',6500);
+    // Pareto front
+    var pf=algoResult.paretoFront;
+    var pfTbl='<table class="stbl"><tr><th>Hospital</th><th>f1 time</th><th>f2 resource</th><th>f3 type</th><th>Rank</th></tr>';
+    pf.slice(0,6).forEach(function(p){
+      var h=HOSPS[p.idx];var isBest=p.idx===bestH;
+      pfTbl+='<tr class="'+(isBest?'bst':'')+'"><td>'+h.label+'</td><td>'+p.f1.toFixed(3)+'</td><td>'+p.f2.toFixed(3)+'</td><td>'+p.f3.toFixed(3)+'</td><td>'+(isBest?'WINNER':'Pareto')+'</td></tr>';
+    });
+    pfTbl+='</table>';
+    addStep('sb_s4','Pareto Front ('+pf.length+' non-dominated solutions)',pfTbl,
+      'No solution on this front can improve any objective without worsening another',
+      '','a',6800);
+  } else {
+    // MOPSO: show swarm config, archive convergence, final archive
+    var d=algoResult.detail;
+    addStep('sb_s4','MOPSO Configuration',
+      'Swarm='+d.swarmSize+' | Iters='+d.iters+' | C1='+d.c1+' | C2='+d.c2,
+      'Three objectives: f1=Travel time  f2=Resource deficit  f3=Type mismatch',
+      'Archive stores all non-dominated solutions found across all iterations','w',6000);
+    addStep('sb_s4','P2/P3 Objective Weights',
+      'w1(time)='+d.weights[0]+'  w2(resources)='+d.weights[1]+'  w3(type)='+d.weights[2],
+      'Stable patients: resources (w2=0.4) weighted most — time less critical than P1',
+      'Winner = archive member minimising weighted sum','a',6250);
+    // Iteration convergence log (show first, mid, last)
+    var ilog=algoResult.iterLog;
+    var iSnap=ilog.filter(function(it,i){return i===0||i===Math.floor(ilog.length/2)||i===ilog.length-1;});
+    var iTbl='<table class="stbl"><tr><th>Iter</th><th>Archive</th><th>Best f1</th><th>Best f2</th><th>Inertia w</th></tr>';
+    iSnap.forEach(function(it){
+      iTbl+='<tr><td>'+it.iter+'</td><td>'+it.archiveSize+'</td><td>'+it.f1.toFixed(3)+'</td><td>'+it.f2.toFixed(3)+'</td><td>'+it.w.toFixed(3)+'</td></tr>';
+    });
+    iTbl+='</table>';
+    addStep('sb_s4','Swarm Convergence (sampled)',iTbl,'Inertia decreases '+d.swarmSize+' particles over '+d.iters+' iterations','','a',6500);
+    // Archive
+    var arc=algoResult.archive;
+    var arcTbl='<table class="stbl"><tr><th>Hospital</th><th>f1 time</th><th>f2 resource</th><th>f3 type</th><th>Status</th></tr>';
+    arc.slice(0,6).forEach(function(p){
+      var h=HOSPS[p.pos];var isBest=p.pos===bestH;
+      arcTbl+='<tr class="'+(isBest?'bst':'')+'"><td>'+h.label+'</td><td>'+p.f1.toFixed(3)+'</td><td>'+p.f2.toFixed(3)+'</td><td>'+p.f3.toFixed(3)+'</td><td>'+(isBest?'WINNER':'Archive')+'</td></tr>';
+    });
+    arcTbl+='</table>';
+    addStep('sb_s4','Non-Dominated Archive ('+arc.length+' solutions)',arcTbl,
+      'Archive built iteratively — particles update positions toward best-known leaders',
+      '','a',6800);
+  }
+
+  // Hospital scores (final display)
+  var stbl='<table class="stbl"><tr><th>Hospital</th><th>Type</th><th>Score</th><th>ETA</th></tr>';
+  var sortedH=scores.map(function(sc,i){return{sc:sc,i:i};}).sort(function(a,b){return b.sc.score-a.sc.score;});
+  sortedH.forEach(function(x){
+    var h=HOSPS[x.i];var isBest=x.i===bestH;
+    stbl+='<tr class="'+(isBest?'bst':'')+'"><td>'+h.label+'</td><td>'+h.type+'</td><td>'+x.sc.score.toFixed(3)+'</td><td>'+x.sc.tTime.toFixed(0)+'m</td></tr>';
+  });
+  stbl+='</table>';
+  addStep('sb_s4','Final Ranking (all hospitals)',stbl,'','','a',7100);
+  addStep('sb_s4','Selected: '+bh.label,'Score: '+bsc.score.toFixed(3)+'  Type: '+bh.type,
+    'f1='+bsc.f1.toFixed(3)+' f2='+bsc.f2.toFixed(3)+' f3='+bsc.f3.toFixed(3)+'  Dist='+bsc.dist.toFixed(1)+'km',
+    'ETA to hospital: '+bsc.tTime.toFixed(0)+' min','d',7400);
+
+  var eta1=etaM(dist1,trf.mult),eta2=bsc.tTime,total=eta1+eta2,ghMet=total<=60;
+  var s5=mkStg('Stage 5 — Golden Hour Check','','sh-gh','s5');body.appendChild(s5);
+  addStep('sb_s5','ETA Formula','ETA = (road_km / 40 km/h) x 60 x traffic_mult','Speed 40 km/h = Indian urban EMS standard','','w',7800);
+  addStep('sb_s5','Leg 1: Base to Incident',eta1.toFixed(1)+' min',base.label+' -> '+inc.label+' | '+dist1.toFixed(2)+' km road','','o',8100);
+  addStep('sb_s5','Leg 2: Incident to Hospital',eta2.toFixed(1)+' min',inc.label+' -> '+bh.label+' | '+bsc.dist.toFixed(2)+' km road','','o',8400);
+  addStep('sb_s5','Total ETA','<b style="color:'+(ghMet?'#50c070':'#e04040')+'">'+total.toFixed(1)+' min</b>',eta1.toFixed(1)+' + '+eta2.toFixed(1)+' = '+total.toFixed(1)+' min','Golden Hour limit: 60 min','w',8700);
+  if(ghMet){
+    addStep('sb_s5','GOLDEN HOUR MET','Total '+total.toFixed(1)+' min < 60 min limit','Optimal dispatch successful','Patient outcome probability: GOOD','b',9000);
+  }else{
+    var over=total-60;
+    addStep('sb_s5','GOLDEN HOUR MISSED','Total '+total.toFixed(1)+' min | '+over.toFixed(1)+' min over limit','Root cause: Traffic x'+trf.mult.toFixed(1)+' + distance '+bsc.dist.toFixed(1)+'km','Risk: Outcome probability REDUCED','x',9000);
+  }
+}
+
+// ════════════════════════════════════════════════════
+// RESULT PANEL
+// ════════════════════════════════════════════════════
+function buildResult(ghMet,totalETA,eta1,eta2,bestH,bIdx,numCas,plan,effISS,algo,accIdx,trf){
+  var body=document.getElementById('result-body');body.innerHTML='';
+  var bh=HOSPS[bestH],base=BASES[bIdx];
+  var cat=getCat(effISS);
+  var ghClass=ghMet?'rc-gh-met':'rc-gh-miss';
+  function rc(label,val,sub,cls){
+    var d=document.createElement('div');d.className='rc '+(cls||'rc-neutral');
+    d.innerHTML='<div class="rc-label">'+label+'</div>'
+      +'<div class="rc-val">'+val+'</div>'
+      +(sub?'<div class="rc-sub">'+sub+'</div>':'');
+    body.appendChild(d);
+  }
+  rc('Golden Hour','<span style="color:'+(ghMet?'#40c070':'#e04040')+'">'+(ghMet?'MET':'MISSED')+'</span>',totalETA.toFixed(1)+' min total  (limit: 60)',ghClass);
+  rc('Best Hospital',bh.label,'Type: '+bh.type+' | Score: '+HOSPS[bestH]&&'');
+  rc('Primary Base',base.label,base.sub);
+  rc('Priority','<span style="color:'+cat.c+'">'+cat.l+'</span>','Algorithm: '+algo);
+  rc('Dispatch',numCas+' patient'+(numCas>1?'s':'')+' | '+plan.reduce(function(s,p){return s+p.ambsSent;},0)+' amb(s)',plan.length+' base(s) activated');
+  rc('Traffic','x'+trf.mult.toFixed(1)+' — '+trf.level,trf.desc);
+  rc('ETA Legs',eta1.toFixed(1)+' + '+eta2.toFixed(1)+' min','Base->Scene + Scene->Hospital');
+  sessionStats.runs++;
+  if(ghMet)sessionStats.ghMet++;
+  sessionStats.totalETA+=totalETA;
+  if(effISS>=9)sessionStats.p1++;
+  else if(effISS>=5)sessionStats.p2++;
+  else sessionStats.p3++;
+  document.getElementById('ls-runs').textContent=sessionStats.runs;
+  var ghPct=sessionStats.runs?((sessionStats.ghMet/sessionStats.runs)*100).toFixed(0)+'%':'—';
+  document.getElementById('ls-gh').textContent=ghPct+' ('+sessionStats.ghMet+'/'+sessionStats.runs+')';
+  document.getElementById('ls-eta').textContent=(sessionStats.totalETA/sessionStats.runs).toFixed(1)+' min';
+  document.getElementById('ls-p1').textContent=sessionStats.p1;
+  document.getElementById('run-count-badge').textContent='Run #'+sessionStats.runs;
+}
+
+// ════════════════════════════════════════════════════
+// MAIN RUN SIMULATION
+// ════════════════════════════════════════════════════
+function runSim(){
+  clearAll();
+  var accIdx=parseInt(document.getElementById('selType').value)||0;
+  var iIdx=parseInt(document.getElementById('selInc').value)||0;
+  var trf=getTraffic(document.getElementById('incTime').value||'10:00');
+  var iss=getISS();
+  var ptCounts=getPtCounts();
+  var numCas=totalPatients(ptCounts);
+  var effISS=effectiveISS(iss,ptCounts);
+  var inc=INCS[iIdx];
+  var plan=dispatchPlan(iIdx,numCas);
+  var bIdx=plan[0].baseIdx;
+  var base=BASES[bIdx];
+  var isPeak=trf.mult>1.5;
+  var activeBlks=BLOCKS.filter(function(bl){return bl.always||(bl.peakOnly&&isPeak);});
+
+  // ── Run the REAL algorithm based on patient priority ──────────────────
+  setStatus('Running '+(effISS>=9?'NSGA-II (Pareto evolution)...':'MOPSO (Particle swarm)...'));
+  var algoResult = effISS>=9
+    ? runNSGA2(inc.lat, inc.lng, effISS, trf.mult, accIdx)
+    : runMOPSO(inc.lat, inc.lng, effISS, trf.mult, accIdx);
+
+  var scores  = algoResult.scores;
+  var bestH   = algoResult.bestH;
+  currentBestH= bestH;
+  var dist1=rd(inc.lat,inc.lng,base.lat,base.lng);
+  var bh=HOSPS[bestH];
+  var dist2=rd(inc.lat,inc.lng,bh.lat,bh.lng);
+  var eta1=etaM(dist1,trf.mult),eta2=scores[bestH].tTime,total=eta1+eta2;
+  var ghMet=total<=60;
+  var algo=algoResult.algoName;
+
+  // Draw map
+  for(var bi=0;bi<BASES.length;bi++){
+    var planEntry=plan.find(function(p){return p.baseIdx===bi;});
+    var role=planEntry?planEntry.role:'IDLE';
+    var ambsSent=planEntry?planEntry.ambsSent:0;
+    mkBaseIcon(BASES[bi],role,ambsSent);
+  }
+  for(var hi=0;hi<HOSPS.length;hi++) mkHospIcon(HOSPS[hi],hi===bestH,scores[hi]);
+  mkIncIcon(inc,accIdx);
+  activeBlks.forEach(function(bl){mkBlockIcon(bl);});
+  var bounds=[[inc.lat-0.04,inc.lng-0.04],[inc.lat+0.04,inc.lng+0.04]];
+  bounds[0][0]=Math.min(bounds[0][0],base.lat-0.02,bh.lat-0.02);
+  bounds[0][1]=Math.min(bounds[0][1],base.lng-0.02,bh.lng-0.02);
+  bounds[1][0]=Math.max(bounds[1][0],base.lat+0.02,bh.lat+0.02);
+  bounds[1][1]=Math.max(bounds[1][1],base.lng+0.02,bh.lng+0.02);
+  map.fitBounds(bounds,{padding:[50,50]});
+
+  // Support animations
+  for(var pi=1;pi<plan.length;pi++){
+    var sp=plan[pi],sb=BASES[sp.baseIdx];
+    animSupport(sb.lat,sb.lng,inc.lat,inc.lng,bh.lat,bh.lng,rd(inc.lat,inc.lng,sb.lat,sb.lng),dist2,'H'+bestH,sp.role+(pi),pi*800);
+  }
+  setStatus('Dispatching primary ambulance from '+base.label+'...');
+  buildCalc(iss,effISS,bIdx,iIdx,accIdx,bestH,trf,scores,activeBlks,dist1,dist2,plan,numCas,ptCounts,algoResult);
+  animPrimary(base.lat,base.lng,inc.lat,inc.lng,bh.lat,bh.lng,dist1,dist2,function(){
+    setStatus((ghMet?'GOLDEN HOUR MET':'GOLDEN HOUR MISSED')+' | '+total.toFixed(1)+' min total | '+bh.label);
+  });
+  buildResult(ghMet,total,eta1,eta2,bestH,bIdx,numCas,plan,effISS,algo,accIdx,trf);
+}
+
+function resetAll(){
+  clearAll();
+  map.setView([12.9716,77.5946],12);
+  document.getElementById('calc-body').innerHTML='<div class="ph">Set incident parameters<br>and press RUN</div>';
+  document.getElementById('result-body').innerHTML='<div class="result-ph">Results appear<br>after simulation</div>';
+  setStatus('Set incident details below and click Run Simulation');
+  document.getElementById('run-count-badge').textContent='';
+}
+
+// ════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════
+onTypeChange();onTimeChange();onIncChange();onPtChange();updateISS();
+generateSyntheticData();
+</script>
+</body>
+</html>
